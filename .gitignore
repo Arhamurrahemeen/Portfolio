@@ -3,3 +3,8 @@ dist
 *.local
 .env
 .env.*
+
+# Reference-only material — never ship third-party art (e.g. dragon cursor
+# screenshot credited to @Riyvir on Instagram; see docs/superpowers/specs/
+# 2026-08-03-dragon-cursor-text-effect-design.md "Assets")
+Images/
