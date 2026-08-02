@@ -694,22 +694,17 @@ function Character({
   mouseX: MotionValue<number>
   mouseY: MotionValue<number>
 }) {
-  const rawOffsetX = useTransform([mouseX, mouseY], (latest) => {
+  const rawOffset = useTransform([mouseX, mouseY], (latest) => {
     const [mx, my] = latest as [number, number]
     const dx = char.x - mx
     const dy = char.y - my
     const distance = Math.hypot(dx, dy)
-    if (distance === 0) return 0
-    return (dx / distance) * falloff(distance, { radius: RADIUS, strength: STRENGTH })
+    if (distance === 0) return { x: 0, y: 0 }
+    const push = falloff(distance, { radius: RADIUS, strength: STRENGTH })
+    return { x: (dx / distance) * push, y: (dy / distance) * push }
   })
-  const rawOffsetY = useTransform([mouseX, mouseY], (latest) => {
-    const [mx, my] = latest as [number, number]
-    const dx = char.x - mx
-    const dy = char.y - my
-    const distance = Math.hypot(dx, dy)
-    if (distance === 0) return 0
-    return (dy / distance) * falloff(distance, { radius: RADIUS, strength: STRENGTH })
-  })
+  const rawOffsetX = useTransform(rawOffset, (offset) => offset.x)
+  const rawOffsetY = useTransform(rawOffset, (offset) => offset.y)
 
   const springX = useSpring(rawOffsetX, SPRING)
   const springY = useSpring(rawOffsetY, SPRING)
