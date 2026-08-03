@@ -5,8 +5,6 @@ import { usePointerRepulsion } from './usePointerRepulsion'
 import { falloff } from './falloff'
 import { DragonCursor } from './DragonCursor'
 
-const FONT = '400 18px system-ui'
-const LINE_HEIGHT = 28
 const RADIUS = 80
 const STRENGTH = 24
 const SPRING = { stiffness: 300, damping: 20 }
@@ -17,6 +15,7 @@ interface DragonCursorTextProps {
 
 export function DragonCursorText({ text }: DragonCursorTextProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const paragraphRef = useRef<HTMLParagraphElement>(null)
   const [chars, setChars] = useState<PositionedChar[]>([])
   const { mouseX, mouseY, active } = usePointerRepulsion(containerRef)
 
@@ -28,10 +27,17 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
   useEffect(() => {
     if (reduceMotion) return
     const node = containerRef.current
-    if (!node) return
+    const paragraph = paragraphRef.current
+    if (!node || !paragraph) return
 
     const recompute = () => {
-      setChars(computeCharacterLayout(text, FONT, node.clientWidth, LINE_HEIGHT))
+      // Measure/wrap with the real paragraph's actual rendered font metrics,
+      // not a hardcoded guess — a mismatch here desyncs the decorative
+      // layer's positions from where the real text actually sits.
+      const style = window.getComputedStyle(paragraph)
+      const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+      const lineHeight = parseFloat(style.lineHeight)
+      setChars(computeCharacterLayout(text, font, node.clientWidth, lineHeight))
     }
     recompute()
 
@@ -56,6 +62,7 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
       style={{ cursor: showDecorative ? 'none' : 'auto' }}
     >
       <p
+        ref={paragraphRef}
         className="text-base leading-6"
         style={{ opacity: showDecorative ? 0 : 1, transition: 'opacity 0.2s' }}
       >
