@@ -1,1 +1,66 @@
 @import "tailwindcss";
+
+@theme {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
+  --shadow-md: 0 8px 24px oklch(0% 0 0 / 0.08);
+
+  --color-primary-50: oklch(97% 0.02 260);
+  --color-primary-100: oklch(93% 0.04 260);
+  --color-primary-200: oklch(86% 0.06 260);
+  --color-primary-300: oklch(76% 0.09 260);
+  --color-primary-400: oklch(65% 0.12 260);
+  --color-primary-500: oklch(55% 0.14 260);
+  --color-primary-600: oklch(47% 0.13 260);
+  --color-primary-700: oklch(39% 0.11 260);
+  --color-primary-800: oklch(31% 0.09 260);
+  --color-primary-900: oklch(22% 0.06 260);
+
+  --color-neutral-50: oklch(98% 0.003 260);
+  --color-neutral-100: oklch(95% 0.004 260);
+  --color-neutral-200: oklch(90% 0.005 260);
+  --color-neutral-300: oklch(82% 0.006 260);
+  --color-neutral-400: oklch(68% 0.007 260);
+  --color-neutral-500: oklch(55% 0.008 260);
+  --color-neutral-600: oklch(42% 0.008 260);
+  --color-neutral-700: oklch(32% 0.007 260);
+  --color-neutral-800: oklch(22% 0.006 260);
+  --color-neutral-900: oklch(14% 0.005 260);
+  --color-neutral-950: oklch(9% 0.004 260);
+
+  --color-accent-400: oklch(72% 0.19 40);
+  --color-accent-500: oklch(63% 0.21 40);
+  --color-accent-600: oklch(54% 0.19 40);
+}
+
+:root {
+  --color-bg: var(--color-neutral-50);
+  --color-bg-subtle: var(--color-neutral-100);
+  --color-fg: var(--color-neutral-900);
+  --color-fg-muted: var(--color-neutral-600);
+  --color-border: var(--color-neutral-200);
+  --color-ring: var(--color-primary-500);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-neutral-950);
+    --color-bg-subtle: var(--color-neutral-900);
+    --color-fg: var(--color-neutral-50);
+    --color-fg-muted: var(--color-neutral-400);
+    --color-border: var(--color-neutral-800);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  /* font pairing not yet decided (out of scope for this feature) — plain
+     system stack until the design-system skill's typography pairing is chosen */
+  font-family: system-ui, sans-serif;
+}
