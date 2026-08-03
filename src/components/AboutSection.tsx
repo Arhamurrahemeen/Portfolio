@@ -5,7 +5,7 @@ const ABOUT_TEXT =
 
 export function AboutSection() {
   return (
-    <section className="mx-auto max-w-2xl px-6 py-24">
+    <section id="about" className="mx-auto max-w-2xl px-6 py-24">
       <h2 className="text-3xl font-semibold mb-6">About</h2>
       <DragonCursorText text={ABOUT_TEXT} />
     </section>
