@@ -1,6 +1,5 @@
-// src/components/hero/NetworkGraphic.tsx
 import { motion } from 'framer-motion'
-import { EASE, SPRING_SNAPPY } from '../../lib/motion'
+import { DURATION, EASE, SPRING_SNAPPY } from '../../lib/motion'
 
 interface GraphNode {
   x: number
@@ -32,6 +31,16 @@ const EDGES: GraphEdge[] = [
   { from: 3, to: 4 },
 ]
 
+// Edges draw in first (staggered by EDGE_STAGGER), then nodes pop in
+// (staggered by NODE_STAGGER, starting NODE_START_OFFSET after the edge
+// phase begins) — NODE_START_OFFSET is chosen so the last node (the accent
+// node, last in NODES) lands after the edge phase's own tail has resolved:
+// last edge finishes at ~(EDGES.length - 1) * EDGE_STAGGER + DURATION.base,
+// last node starts at NODE_START_OFFSET + (NODES.length - 1) * NODE_STAGGER.
+const EDGE_STAGGER = 0.08
+const NODE_START_OFFSET = 0.5
+const NODE_STAGGER = 0.12
+
 interface NetworkGraphicProps {
   startDelay: number
   reduceMotion: boolean
@@ -44,12 +53,9 @@ export function NetworkGraphic({ startDelay, reduceMotion }: NetworkGraphicProps
         const from = NODES[edge.from]
         const to = NODES[edge.to]
         return (
-          <motion.line
+          <motion.path
             key={`edge-${i}`}
-            x1={from.x}
-            y1={from.y}
-            x2={to.x}
-            y2={to.y}
+            d={`M ${from.x},${from.y} L ${to.x},${to.y}`}
             stroke="var(--color-border)"
             strokeWidth={1.5}
             initial={{ pathLength: reduceMotion ? 1 : 0 }}
@@ -57,7 +63,7 @@ export function NetworkGraphic({ startDelay, reduceMotion }: NetworkGraphicProps
             transition={
               reduceMotion
                 ? { duration: 0 }
-                : { duration: 0.4, ease: EASE, delay: startDelay + i * 0.08 }
+                : { duration: DURATION.base, ease: EASE, delay: startDelay + i * EDGE_STAGGER }
             }
           />
         )
@@ -74,7 +80,7 @@ export function NetworkGraphic({ startDelay, reduceMotion }: NetworkGraphicProps
           transition={
             reduceMotion
               ? { duration: 0 }
-              : { ...SPRING_SNAPPY, delay: startDelay + 0.3 + i * 0.1 }
+              : { ...SPRING_SNAPPY, delay: startDelay + NODE_START_OFFSET + i * NODE_STAGGER }
           }
           style={{ transformOrigin: `${node.x}px ${node.y}px` }}
         />

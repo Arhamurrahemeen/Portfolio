@@ -1,4 +1,3 @@
-// src/lib/motion.ts
 export const EASE = [0.16, 1, 0.3, 1] as const
 
 export const DURATION = {
@@ -18,11 +17,14 @@ export const fadeUp = {
   },
 }
 
+export const PHRASE_STAGGER = 0.12
+export const PHRASE_DELAY = 0.05
+
 export const staggerPhrase = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
+    transition: { staggerChildren: PHRASE_STAGGER, delayChildren: PHRASE_DELAY },
   },
 }
 
-export const SPRING_SNAPPY = { stiffness: 300, damping: 20 }
+export const SPRING_SNAPPY = { type: 'spring', stiffness: 300, damping: 20 } as const

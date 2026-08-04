@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { computeCharacterLayout, type PositionedChar } from './characterLayout'
 import { usePointerRepulsion } from './usePointerRepulsion'
 import { falloff } from './falloff'
@@ -19,10 +19,7 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
   const [chars, setChars] = useState<PositionedChar[]>([])
   const { mouseX, mouseY, active } = usePointerRepulsion(containerRef)
 
-  const reduceMotion = useMemo(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    [],
-  )
+  const reduceMotion = useReducedMotion() ?? false
 
   useEffect(() => {
     if (reduceMotion) return

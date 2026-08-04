@@ -64,3 +64,9 @@ body {
      system stack until the design-system skill's typography pairing is chosen */
   font-family: system-ui, sans-serif;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
