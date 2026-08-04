@@ -31,6 +31,38 @@ A custom cursor (placeholder graphic for now — real art TBD, see the spec's As
 - Design spec: `docs/superpowers/specs/2026-08-03-dragon-cursor-text-effect-design.md`
 - Implementation plan: `docs/superpowers/plans/2026-08-03-dragon-cursor-text-effect.md`
 
+## Hero section
+
+Personal-identity-led headline ("I build the intelligence behind machines
+that think") backed by a TwinLab support line, two CTAs, and an animated
+node-and-edge network graphic (non-interactive — the Dragon Cursor owns
+this site's one signature pointer interaction). Text enters via a
+phrase-timed stagger (`staggerPhrase` in `src/lib/motion.ts`), the graphic
+draws in node-by-node after the text settles.
+
+- Design spec: `docs/superpowers/specs/2026-08-03-hero-section-design.md`
+- Implementation plan: `docs/superpowers/plans/2026-08-03-hero-section.md`
+- Fix-round notes (real bugs found in final review, worth reading before
+  extending this component): `docs/superpowers/task-logs/hero-task-4-fix-round.md`
+
+## Next up: personality direction is escalating (not yet spec'd)
+
+Arham's assessment after Hero shipped: "okay but not amazing... lacks
+graphics, games touch (button sound/feel like Minecraft), Music elements
+and cars elements like animated scroll motion car which follows you
+throughout the site." This is a real escalation past the current
+`personality.md` conventions (rhythm/dashboard/tactile-snap as *ambient*
+influence) toward more literal, prominent elements — sound feedback, a
+persistent scroll-following car graphic, and TBD "music elements."
+
+**Needs a brainstorming pass before any implementation** — likely
+decomposes into multiple sub-projects (sound design system, a global
+persistent car element, whatever "music elements" means once clarified).
+See the identity/design-direction memory for full context (or ask
+directly — Arham's whole-life Obsidian vault at
+`C:\Users\GuyThatDoesEverythin\Documents\Obsidian Vault` is also available
+if useful, canonical identity note at `Profile/Who is Arham.md`).
+
 ## Out of scope for the current implementation plan
 
 - Backend scaffolding (Hono/tRPC) — separate future plan.
