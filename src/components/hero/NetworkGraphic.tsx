@@ -56,6 +56,7 @@ export function NetworkGraphic({ startDelay, reduceMotion }: NetworkGraphicProps
           <motion.path
             key={`edge-${i}`}
             d={`M ${from.x},${from.y} L ${to.x},${to.y}`}
+            fill="none"
             stroke="var(--color-border)"
             strokeWidth={1.5}
             initial={{ pathLength: reduceMotion ? 1 : 0 }}
