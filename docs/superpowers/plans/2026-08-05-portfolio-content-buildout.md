@@ -716,10 +716,18 @@ export function SkillsSection() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12">
         {DOMAINS.map((domain) => (
           <motion.div key={domain.name} variants={fadeUp}>
-            <h3 className="text-sm uppercase tracking-wide text-[var(--color-accent-500)] mb-3">
+            <h3
+              id={`skills-${domain.name.replace(/\W+/g, '-').toLowerCase()}`}
+              className="text-sm uppercase tracking-wide text-[var(--color-accent-500)] mb-3"
+            >
               {domain.name}
             </h3>
-            <ul className="space-y-1">
+            {/* A bare <ul> announces as "list, 5 items" with no context —
+                point it at the heading that already names the domain. */}
+            <ul
+              aria-labelledby={`skills-${domain.name.replace(/\W+/g, '-').toLowerCase()}`}
+              className="space-y-1"
+            >
               {domain.items.map((item) => (
                 <li key={item} className="text-sm text-[var(--color-fg-muted)]">
                   {item}
