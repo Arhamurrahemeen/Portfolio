@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SECTIONS, type SectionId } from '../content/sections'
+import { SoundToggle } from './SoundToggle'
+import { playNote } from '../lib/audio'
 
 export function Nav() {
   const [active, setActive] = useState<SectionId>('hero')
@@ -45,28 +47,52 @@ export function Nav() {
     }
   }, [])
 
+  // Play the section's note when the active section changes. This piggybacks
+  // on the observer above rather than adding a second one.
+  const isFirstSection = useRef(true)
+  const lastNoteAt = useRef(0)
+
+  useEffect(() => {
+    // `active` initialises to 'hero', so without this guard the site would
+    // try to play a note on mount, before any user gesture.
+    if (isFirstSection.current) {
+      isFirstSection.current = false
+      return
+    }
+    // A fast scroll or a nav jump can change the active section several times
+    // in quick succession; without a throttle that machine-guns.
+    const now = performance.now()
+    if (now - lastNoteAt.current < 120) return
+    lastNoteAt.current = now
+
+    playNote(SECTIONS.findIndex((section) => section.id === active))
+  }, [active])
+
   return (
     <nav
       aria-label="Sections"
       className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/80 border-b border-[var(--color-border)]"
     >
-      <ul className="mx-auto max-w-5xl px-6 h-14 flex items-center gap-6 overflow-x-auto">
-        {SECTIONS.map((section) => (
-          <li key={section.id}>
-            <a
-              href={`#${section.id}`}
-              aria-current={active === section.id ? 'true' : undefined}
-              className={`text-sm whitespace-nowrap transition-colors rounded-[var(--radius-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2 ${
-                active === section.id
-                  ? 'text-[var(--color-fg)]'
-                  : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
-              }`}
-            >
-              {section.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="mx-auto max-w-5xl px-6 h-14 flex items-center gap-6">
+        <ul className="flex items-center gap-6 overflow-x-auto">
+          {SECTIONS.map((section) => (
+            <li key={section.id}>
+              <a
+                href={`#${section.id}`}
+                aria-current={active === section.id ? 'true' : undefined}
+                className={`text-sm whitespace-nowrap transition-colors rounded-[var(--radius-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2 ${
+                  active === section.id
+                    ? 'text-[var(--color-fg)]'
+                    : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
+                }`}
+              >
+                {section.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <SoundToggle />
+      </div>
     </nav>
   )
 }
