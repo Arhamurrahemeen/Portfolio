@@ -359,13 +359,15 @@ const STACK = ['ESP32', 'MQTT', 'InfluxDB', 'FastAPI']
 export function TwinLabSection() {
   return (
     <Section id="twinlab" title="TwinLab" eyebrow="Flagship" className="bg-[var(--color-bg-subtle)]">
-      <motion.blockquote
+      {/* Not a <blockquote> — that element is for content quoted from another
+          source, and this is the company's own tagline on its own site. */}
+      <motion.p
         variants={fadeUp}
         className="text-2xl sm:text-3xl font-medium leading-snug max-w-3xl mb-8 border-l-2 border-[var(--color-accent-500)] pl-6"
       >
         We put a sensor on your highest-cost asset and WhatsApp you before it
         fails or gets stolen — starting with generators.
-      </motion.blockquote>
+      </motion.p>
 
       <motion.p variants={fadeUp} className="text-lg text-[var(--color-fg-muted)] max-w-2xl mb-8">
         Industrial IoT digital twins and predictive maintenance for operations
@@ -374,7 +376,7 @@ export function TwinLabSection() {
         Edu for engineering universities.
       </motion.p>
 
-      <motion.ul variants={fadeUp} className="flex flex-wrap gap-2 mb-8">
+      <motion.ul aria-label="Technology stack" variants={fadeUp} className="flex flex-wrap gap-2 mb-8">
         {STACK.map((item) => (
           <li
             key={item}
