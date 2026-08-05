@@ -69,3 +69,43 @@ export const PROJECTS: Project[] = [
     badge: 'Container deep-dive',
   },
 ]
+
+export interface Role {
+  title: string
+  org: string
+  period: string
+  description: string
+}
+
+export const EXPERIENCE: Role[] = [
+  {
+    title: 'Founder & CEO',
+    org: 'OmniteX',
+    period: '2026 — present',
+    description: 'Building TwinLab, an industrial IoT digital twin and predictive maintenance platform.',
+  },
+  {
+    title: 'Vice President',
+    org: 'Society for Computing Engineers, DUET Karachi',
+    period: 'Nov 2025 — present',
+    description: 'Lead a 25-person executive team across technical, media and events. Ran Techverse 2025 for 108 participants.',
+  },
+  {
+    title: 'IT & Networking Intern',
+    org: 'Pakistan Aeronautical Complex, Kamra',
+    period: 'Aug — Oct 2025',
+    description: 'Server setup, Active Directory and network security policy at the JF-17 manufacturing facility. Delivered a full network topology design.',
+  },
+  {
+    title: 'Full Stack Developer (contract)',
+    org: 'HSK Bone Care',
+    period: 'Apr — Jul 2025',
+    description: 'Built and delivered their hospital management system end to end.',
+  },
+  {
+    title: 'Lead Developer, Full Stack',
+    org: 'MST Private Limited',
+    period: '2025 — 2026',
+    description: 'MERN and Gemini API work for banking and enterprise clients. Role ended as the company wound down.',
+  },
+]
