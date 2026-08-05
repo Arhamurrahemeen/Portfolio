@@ -28,3 +28,15 @@ export const staggerPhrase = {
 }
 
 export const SPRING_SNAPPY = { type: 'spring', stiffness: 300, damping: 20 } as const
+
+// Grids and lists read as "orderly" with an even, tighter stagger.
+// staggerPhrase (0.12) is for phrase-like sequences — hero, section intros.
+// See personality.md §1: the difference is deliberate, don't hand-tune per section.
+export const GRID_STAGGER = 0.08
+
+export const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: GRID_STAGGER },
+  },
+}
