@@ -44,6 +44,7 @@
   --color-fg-muted: var(--color-neutral-600);
   --color-border: var(--color-neutral-200);
   --color-ring: var(--color-primary-500);
+  --color-accent-text: var(--color-accent-600);
 }
 
 @media (prefers-color-scheme: dark) {

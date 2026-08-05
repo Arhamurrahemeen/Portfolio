@@ -91,6 +91,12 @@ export const EXPERIENCE: Role[] = [
     description: 'Lead a 25-person executive team across technical, media and events. Ran Techverse 2025 for 108 participants.',
   },
   {
+    title: 'Lead Developer, Full Stack',
+    org: 'MST Private Limited',
+    period: '2025 — 2026',
+    description: 'MERN and Gemini API work for banking and enterprise clients. Role ended as the company wound down.',
+  },
+  {
     title: 'IT & Networking Intern',
     org: 'Pakistan Aeronautical Complex, Kamra',
     period: 'Aug — Oct 2025',
@@ -101,11 +107,5 @@ export const EXPERIENCE: Role[] = [
     org: 'HSK Bone Care',
     period: 'Apr — Jul 2025',
     description: 'Built and delivered their hospital management system end to end.',
-  },
-  {
-    title: 'Lead Developer, Full Stack',
-    org: 'MST Private Limited',
-    period: '2025 — 2026',
-    description: 'MERN and Gemini API work for banking and enterprise clients. Role ended as the company wound down.',
   },
 ]

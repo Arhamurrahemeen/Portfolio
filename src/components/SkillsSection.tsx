@@ -32,7 +32,7 @@ export function SkillsSection() {
           <motion.div key={domain.name} variants={fadeUp}>
             <h3
               id={`skills-${domain.name.replace(/\W+/g, '-').toLowerCase()}`}
-              className="text-sm uppercase tracking-wide text-[var(--color-accent-500)] mb-3"
+              className="text-sm uppercase tracking-wide text-[var(--color-accent-text)] mb-3"
             >
               {domain.name}
             </h3>

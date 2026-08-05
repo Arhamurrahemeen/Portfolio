@@ -28,7 +28,21 @@ export function Nav() {
       const node = document.getElementById(section.id)
       if (node) observer.observe(node)
     }
-    return () => observer.disconnect()
+
+    // The last section can never reach the observer's trigger band: at maximum
+    // scroll its top sits below 30% of the viewport unless it is taller than
+    // the viewport itself. Without this, the final nav item never activates.
+    const handleScroll = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2
+      if (atBottom) setActive(SECTIONS[SECTIONS.length - 1].id)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [])
 
   return (

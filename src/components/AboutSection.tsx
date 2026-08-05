@@ -30,12 +30,14 @@ export function AboutSection() {
 // digits don't jitter, a baseline rule, and a small-caps gauge label.
 function StatGauge({ stat }: { stat: Stat }) {
   return (
-    <div className="flex flex-col items-start gap-1">
-      <dd className="text-4xl font-semibold tabular-nums">{stat.value}</dd>
-      <span className="h-px w-8 bg-[var(--color-border)]" />
+    <div className="flex flex-col-reverse items-start gap-1">
       <dt className="text-xs uppercase tracking-wide text-[var(--color-fg-muted)]">
         {stat.label}
       </dt>
+      <dd className="flex flex-col items-start gap-1 text-4xl font-semibold tabular-nums">
+        {stat.value}
+        <span aria-hidden="true" className="h-px w-8 bg-[var(--color-border)]" />
+      </dd>
     </div>
   )
 }
