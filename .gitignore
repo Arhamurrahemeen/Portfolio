@@ -8,3 +8,7 @@ dist
 # screenshot credited to @Riyvir on Instagram; see docs/superpowers/specs/
 # 2026-08-03-dragon-cursor-text-effect-design.md "Assets")
 Images/
+
+# Subagent-driven-development scratch (ledgers, briefs, review packages)
+.superpowers/
+brag-output/
