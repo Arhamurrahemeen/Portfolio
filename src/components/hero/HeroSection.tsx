@@ -12,7 +12,7 @@ export function HeroSection() {
   const reduceMotion = useReducedMotion() ?? false
 
   return (
-    <section className="min-h-screen flex items-center">
+    <section id="hero" className="min-h-screen flex items-center">
       <div className="w-full mx-auto max-w-5xl px-6 py-24 grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 items-center">
         <motion.div variants={staggerPhrase} initial="hidden" animate="visible">
           <motion.p
@@ -36,7 +36,7 @@ export function HeroSection() {
           </motion.p>
           <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
             <motion.a
-              href="#about"
+              href="#twinlab"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
@@ -45,7 +45,7 @@ export function HeroSection() {
               View TwinLab
             </motion.a>
             <motion.a
-              href="#about"
+              href="#projects"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
