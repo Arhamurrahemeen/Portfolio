@@ -588,6 +588,8 @@ export function ScrollCar() {
   useEffect(() => () => clearTimeout(brakeTimer.current), [])
 
   const top = useTransform(progress, [0, 1], ['0%', '100%'])
+  // Hooks always run; the reduced-motion branch is applied at the style site
+  // below so the lean is dropped without conditionally calling a hook.
   const rotate = useTransform(velocity, [-2, 2], [MAX_LEAN, -MAX_LEAN], { clamp: true })
 
   const [checkpoints, setCheckpoints] = useState<number[]>([])
@@ -632,7 +634,10 @@ export function ScrollCar() {
 
       {/* x/y are Framer transforms, not Tailwind classes: a -translate-x-1/2
           class would be overwritten by Framer's inline transform. */}
-      <motion.div style={{ top, rotate, x: '-50%', y: '-50%' }} className="absolute left-1/2">
+      <motion.div
+        style={{ top, rotate: reduceMotion ? 0 : rotate, x: '-50%', y: '-50%' }}
+        className="absolute left-1/2"
+      >
         <CarSvg braking={braking} />
       </motion.div>
     </div>
