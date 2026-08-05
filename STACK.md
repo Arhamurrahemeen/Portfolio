@@ -45,23 +45,40 @@ draws in node-by-node after the text settles.
 - Fix-round notes (real bugs found in final review, worth reading before
   extending this component): `docs/superpowers/task-logs/hero-task-4-fix-round.md`
 
-## Next up: personality direction is escalating (not yet spec'd)
+## Personality direction — resolved 2026-08-05
 
-Arham's assessment after Hero shipped: "okay but not amazing... lacks
-graphics, games touch (button sound/feel like Minecraft), Music elements
-and cars elements like animated scroll motion car which follows you
-throughout the site." This is a real escalation past the current
-`personality.md` conventions (rhythm/dashboard/tactile-snap as *ambient*
-influence) toward more literal, prominent elements — sound feedback, a
-persistent scroll-following car graphic, and TBD "music elements."
+Arham's post-Hero assessment ("lacks graphics, games touch (button
+sound/feel like Minecraft), Music elements and cars elements like animated
+scroll motion car which follows you throughout the site") was brainstormed
+into three sequenced specs. Direction is settled; build order matters
+because the two personality layers are global overlays that need content
+to attach to.
 
-**Needs a brainstorming pass before any implementation** — likely
-decomposes into multiple sub-projects (sound design system, a global
-persistent car element, whatever "music elements" means once clarified).
-See the identity/design-direction memory for full context (or ask
-directly — Arham's whole-life Obsidian vault at
-`C:\Users\GuyThatDoesEverythin\Documents\Obsidian Vault` is also available
-if useful, canonical identity note at `Profile/Who is Arham.md`).
+1. **Content build-out** (spec'd, next to implement) — nav, About rewrite
+   (origin story), stats gauge cluster, TwinLab flagship, projects grid,
+   experience timeline, skills, footer. Introduces
+   `src/content/sections.ts`, the ordered section registry that the nav,
+   the car, and the audio layer all read.
+   Spec: `docs/superpowers/specs/2026-08-05-portfolio-content-buildout-design.md`
+2. **Edge-lane car** (direction recorded, not spec'd) — side-profile car on
+   a thin vertical road pinned to the right page edge; position maps to
+   scroll progress, `sections.ts` entries are its checkpoints. A real
+   progress indicator, never overlapping content.
+3. **Audio layer** (direction recorded, not spec'd) — percussive click on
+   buttons/cards, plus one note of a chord voicing per section entering the
+   viewport, played from Arham's own recorded guitar and indexed off
+   `sections.ts`, so scrolling the site plays a phrase. This is what "music
+   elements" resolves to. Blocked on Arham recording ~8 guitar samples,
+   which is why the car ships first.
+
+Settled alongside: still **no** dedicated hobbies section. Music and cars
+are expressed through how the site behaves — now literally, not only
+ambiently.
+
+Content for all of this comes from Arham's Obsidian vault
+(`C:\Users\GuyThatDoesEverythin\Documents\Obsidian Vault`, canonical note
+`Profile/Who is Arham.md`) — read its §9 standing corrections before
+writing any copy.
 
 ## Out of scope for the current implementation plan
 
