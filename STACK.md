@@ -54,12 +54,18 @@ into three sequenced specs. Direction is settled; build order matters
 because the two personality layers are global overlays that need content
 to attach to.
 
-1. **Content build-out** (spec'd, next to implement) — nav, About rewrite
+1. **Content build-out** — **built and reviewed.** Nav, About rewrite
    (origin story), stats gauge cluster, TwinLab flagship, projects grid,
    experience timeline, skills, footer. Introduces
    `src/content/sections.ts`, the ordered section registry that the nav,
-   the car, and the audio layer all read.
-   Spec: `docs/superpowers/specs/2026-08-05-portfolio-content-buildout-design.md`
+   the car, and the audio layer all read, plus `src/content/data.ts` for
+   project/experience/stat copy and `src/components/Section.tsx`, the
+   shared section shell.
+   - Spec: `docs/superpowers/specs/2026-08-05-portfolio-content-buildout-design.md`
+   - Plan: `docs/superpowers/plans/2026-08-05-portfolio-content-buildout.md`
+   - Review notes (read before extending — covers a Framer Motion stagger
+     claim that is false, and why project cards are deliberately
+     non-interactive): `docs/superpowers/task-logs/content-buildout-review-notes.md`
 2. **Edge-lane car** (direction recorded, not spec'd) — side-profile car on
    a thin vertical road pinned to the right page edge; position maps to
    scroll progress, `sections.ts` entries are its checkpoints. A real
