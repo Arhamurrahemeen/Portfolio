@@ -54,6 +54,7 @@
     --color-fg: var(--color-neutral-50);
     --color-fg-muted: var(--color-neutral-400);
     --color-border: var(--color-neutral-800);
+    --color-accent-text: var(--color-accent-500);
   }
 }
 
