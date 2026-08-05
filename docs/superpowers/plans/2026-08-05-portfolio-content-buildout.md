@@ -786,17 +786,21 @@ export function Nav() {
   const [active, setActive] = useState<SectionId>('hero')
 
   useEffect(() => {
+    // IntersectionObserver reports only entries whose state CHANGED, so the
+    // callback batch is not the set of currently-visible sections. Keep that
+    // set ourselves across callbacks.
+    const visible = new Set<string>()
+
     const observer = new IntersectionObserver(
       (entries) => {
-        // Pick the entry closest to the top of the viewport among those
-        // currently intersecting — with tall sections, several can intersect
-        // at once and "last one wins" picks the wrong section on scroll up.
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length > 0) {
-          setActive(visible[0].target.id as SectionId)
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
         }
+        // Sections render in SECTIONS order, so the earliest registry entry
+        // that is currently intersecting is the topmost one on screen.
+        const current = SECTIONS.find((section) => visible.has(section.id))
+        if (current) setActive(current.id)
       },
       { rootMargin: '-20% 0px -70% 0px' },
     )
