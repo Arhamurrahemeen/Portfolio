@@ -15,6 +15,10 @@ const CAR_SPRING = { stiffness: 120, damping: 20 }
 const BRAKE_MS = 400
 const VELOCITY_STOP = 0.05
 const MAX_LEAN = 8
+// Half the CarSvg's 14px height. The car is centred on its `top` position via
+// y: '-50%', so the travel range has to inset by this much at both ends or the
+// car hangs off the road's endpoints — visible at rest on page load.
+const CAR_HALF_HEIGHT = 7
 
 export function ScrollCar() {
   const reduceMotion = useReducedMotion() ?? false
@@ -45,7 +49,11 @@ export function ScrollCar() {
 
   useEffect(() => () => clearTimeout(brakeTimer.current), [])
 
-  const top = useTransform(progress, [0, 1], ['0%', '100%'])
+  const top = useTransform(
+    progress,
+    [0, 1],
+    [`${CAR_HALF_HEIGHT}px`, `calc(100% - ${CAR_HALF_HEIGHT}px)`],
+  )
   // Hooks always run; the reduced-motion branch is applied at the style site
   // below so the lean is dropped without conditionally calling a hook.
   const rotate = useTransform(velocity, [-2, 2], [MAX_LEAN, -MAX_LEAN], { clamp: true })
