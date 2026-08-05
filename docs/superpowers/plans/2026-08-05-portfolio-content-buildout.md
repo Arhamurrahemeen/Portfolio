@@ -183,7 +183,7 @@ export function Section({ id, title, eyebrow, children, className = '' }: Sectio
   const reduceMotion = useReducedMotion() ?? false
 
   return (
-    <section id={id} className={`scroll-mt-20 py-24 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-20 py-24 ${className}`}>
       <motion.div
         variants={staggerContainer}
         // Reduced motion: initial={false} + animate renders straight at the
@@ -204,7 +204,11 @@ export function Section({ id, title, eyebrow, children, className = '' }: Sectio
             {eyebrow}
           </motion.p>
         )}
-        <motion.h2 variants={fadeUp} className="text-3xl sm:text-4xl font-semibold mb-10">
+        <motion.h2
+          id={`${id}-heading`}
+          variants={fadeUp}
+          className="text-3xl sm:text-4xl font-semibold mb-10"
+        >
           {title}
         </motion.h2>
         {children}
@@ -866,9 +870,15 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-20 border-t border-[var(--color-border)] py-24">
+    <footer
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 border-t border-[var(--color-border)] py-24"
+    >
       <div className="mx-auto max-w-5xl px-6">
-        <h2 className="text-3xl sm:text-4xl font-semibold mb-6">Get in touch</h2>
+        <h2 id="contact-heading" className="text-3xl sm:text-4xl font-semibold mb-6">
+          Get in touch
+        </h2>
         <p className="text-lg text-[var(--color-fg-muted)] max-w-xl mb-8">
           Building something that needs to think for itself? I'd like to hear
           about it.
