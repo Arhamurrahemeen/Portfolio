@@ -1,0 +1,1 @@
+Built a cursor that text is scared of. Two sections into my portfolio and I already have a signature interaction — real per-character physics, not a GIF.

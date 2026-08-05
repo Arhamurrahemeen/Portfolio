@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Portfolio Brag</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+      }
+
+      :root {
+        --bg: oklch(98% 0.003 260);
+        --fg: oklch(14% 0.005 260);
+        --fg-muted: oklch(42% 0.008 260);
+        --border: oklch(90% 0.005 260);
+        --accent: oklch(63% 0.21 40);
+        --accent-400: oklch(72% 0.19 40);
+        --primary: oklch(55% 0.14 260);
+        --primary-600: oklch(47% 0.13 260);
+      }
+
+      #root {
+        background: var(--bg); /* opaque stage ground — prevents a white flash during seam overlap windows */
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      .scene-body {
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        overflow: hidden;
+        opacity: 0; /* revealed by its seam-entry tween (or an explicit tl.set for the opening scene) */
+      }
+
+      .char {
+        display: inline-block;
+        will-change: transform;
+      }
+
+      .cursor-diamond {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        filter: drop-shadow(0 3px 6px oklch(0% 0 0 / 0.25));
+        will-change: transform;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16.54"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- ============================================================ -->
+      <!-- SCENE 1 — Hook: the flinch — 0.0s to 3.0s -->
+      <!-- ============================================================ -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="3.0" data-track-index="1">
+        <div id="s1-body" class="scene-body">
+          <div
+            id="s1-text"
+            style="
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+              font-size: 46px;
+              font-weight: 500;
+              color: var(--fg);
+              white-space: nowrap;
+              letter-spacing: -0.01em;
+            "
+          >
+            rhythm, restraint, and a reason for every beat.
+          </div>
+
+          <svg id="s1-cursor" class="cursor-diamond" data-layout-allow-overflow viewBox="0 0 48 48" style="left: -60px; top: 46%;">
+            <path
+              d="M24 4 L40 20 L32 44 L16 44 L8 20 Z"
+              fill="var(--accent)"
+              stroke="var(--fg)"
+              stroke-width="2"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCENE 2 — Label — 2.5s to 4.8s -->
+      <!-- ============================================================ -->
+      <section id="s2" class="scene clip" data-start="2.5" data-duration="2.3" data-track-index="2">
+        <div id="s2-body" class="scene-body">
+          <div
+            id="s2-text"
+            style="
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+              width: 1400px;
+              text-align: center;
+              font-size: 68px;
+              font-weight: 600;
+              color: var(--fg);
+              letter-spacing: -0.01em;
+            "
+          >
+            Text that's afraid of your cursor.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCENE 3 — Hero recreate — 4.3s to 9.44s -->
+      <!-- ============================================================ -->
+      <section id="s3" class="scene clip" data-start="4.3" data-duration="5.14" data-track-index="1">
+        <div id="s3-body" class="scene-body">
+          <div style="position: absolute; inset: 0; display: grid; grid-template-columns: 3fr 2fr; align-items: center; padding: 0 140px; gap: 60px;">
+            <div>
+              <div id="s3-eyebrow" style="font-size: 26px; color: var(--fg-muted); margin-bottom: 20px; letter-spacing: 0.02em;">
+                Founder, OmniteX
+              </div>
+              <h1 id="s3-headline" data-layout-allow-overlap style="font-size: 66px; font-weight: 600; line-height: 1.15; color: var(--fg); margin-bottom: 28px; max-width: 900px;">
+                I build the intelligence behind machines that think.
+              </h1>
+              <p id="s3-subhead" style="font-size: 28px; color: var(--fg-muted); max-width: 760px; line-height: 1.5; margin-bottom: 40px;">
+                Right now, that's TwinLab &mdash; industrial digital twins for factories that can't afford downtime.
+              </p>
+              <div id="s3-cta" style="display: flex; gap: 20px;">
+                <div style="padding: 18px 34px; border-radius: 8px; background: var(--primary); color: white; font-size: 22px; font-weight: 500;">
+                  View TwinLab
+                </div>
+                <div style="padding: 18px 34px; border-radius: 8px; border: 2px solid var(--border); color: var(--fg); font-size: 22px; font-weight: 500;">
+                  See my work
+                </div>
+              </div>
+            </div>
+
+            <div id="s3-graphic-wrap" style="position: relative; width: 100%; max-width: 520px; justify-self: center;">
+              <svg id="s3-graphic" viewBox="0 0 240 200" style="width: 100%; height: auto;">
+                <path id="s3-edge-0" d="M 60,50 L 140,40" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-1" d="M 60,50 L 90,120" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-2" d="M 140,40 L 180,90" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-3" d="M 90,120 L 180,90" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-4" d="M 90,120 L 70,160" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-5" d="M 180,90 L 160,150" fill="none" stroke="var(--border)" stroke-width="2" />
+                <path id="s3-edge-6" d="M 70,160 L 160,150" fill="none" stroke="var(--border)" stroke-width="2" />
+
+                <circle id="s3-node-0" cx="60" cy="50" r="6" fill="var(--fg-muted)" />
+                <circle id="s3-node-1" cx="140" cy="40" r="6" fill="var(--fg-muted)" />
+                <circle id="s3-node-2" cx="90" cy="120" r="6" fill="var(--fg-muted)" />
+                <circle id="s3-node-3" cx="70" cy="160" r="6" fill="var(--fg-muted)" />
+                <circle id="s3-node-4" cx="160" cy="150" r="6" fill="var(--fg-muted)" />
+                <circle id="s3-node-accent" cx="180" cy="90" r="11" fill="var(--accent)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCENE 4 — Dragon cursor, closer pass — 8.94s to 13.14s -->
+      <!-- ============================================================ -->
+      <section id="s4" class="scene clip" data-start="8.94" data-duration="4.2" data-track-index="2">
+        <div id="s4-body" class="scene-body">
+          <div
+            id="s4-text"
+            style="
+              position: absolute;
+              left: 50%;
+              top: 42%;
+              transform: translate(-50%, -50%);
+              font-size: 88px;
+              font-weight: 500;
+              color: var(--fg);
+              white-space: nowrap;
+              letter-spacing: -0.01em;
+            "
+          >
+            with rhythm, restraint,
+          </div>
+
+          <svg id="s4-cursor" class="cursor-diamond" data-layout-allow-overflow viewBox="0 0 48 48" style="left: -60px; top: 38%;">
+            <path
+              d="M24 4 L40 20 L32 44 L16 44 L8 20 Z"
+              fill="var(--accent)"
+              stroke="var(--fg)"
+              stroke-width="2"
+            />
+          </svg>
+
+          <div
+            id="s4-caption"
+            style="
+              position: absolute;
+              left: 50%;
+              bottom: 130px;
+              transform: translate(-50%, 0);
+              padding: 18px 36px;
+              border-radius: 999px;
+              background: var(--fg);
+              color: var(--bg);
+              font-size: 28px;
+              font-weight: 500;
+              white-space: nowrap;
+            "
+          >
+            Real text. Real physics. Not a GIF.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SCENE 5 — Outro — 12.64s to 16.54s -->
+      <!-- ============================================================ -->
+      <section id="s5" class="scene clip" data-start="12.64" data-duration="3.9" data-track-index="1">
+        <div id="s5-body" class="scene-body">
+          <div
+            id="s5-card"
+            style="
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+              text-align: center;
+            "
+          >
+            <div id="s5-name" style="font-size: 64px; font-weight: 600; color: var(--fg); margin-bottom: 14px;">
+              Arham
+            </div>
+            <div id="s5-role" style="font-size: 26px; color: var(--fg-muted); margin-bottom: 34px; letter-spacing: 0.02em;">
+              Founder, OmniteX
+            </div>
+            <div id="s5-tagline" style="font-size: 32px; color: var(--fg); font-weight: 500;">
+              Two sections in. Building it live.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- AUDIO -->
+      <!-- ============================================================ -->
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/music/happy-beats-business-moves-vol-9-by-ende-dot-app.mp3"
+        data-start="0"
+        data-duration="16.54"
+        data-track-index="10"
+        data-volume="0.28"
+      ></audio>
+
+      <audio id="sfx-1" class="clip" src="assets/sfx/ui/rollover4.ogg" data-start="1.0" data-duration="0.11" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/interface/click_002.ogg" data-start="1.9" data-duration="0.01" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/interface/drop_001.ogg" data-start="2.9" data-duration="0.11" data-track-index="13" data-volume="0.65"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/interface/click_004.ogg" data-start="8.1" data-duration="0.01" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/impact/impactSoft_medium_001.ogg" data-start="8.44" data-duration="0.18" data-track-index="15" data-volume="0.75"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/ui/rollover4.ogg" data-start="9.84" data-duration="0.11" data-track-index="16" data-volume="0.45"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/interface/drop_002.ogg" data-start="11.14" data-duration="0.19" data-track-index="17" data-volume="0.6"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/interface/bong_001.ogg" data-start="13.54" data-duration="0.12" data-track-index="18" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      // Splits an element's text into one <span class="char"> per character,
+      // synchronously at page init — deterministic, no render-time measurement.
+      function splitChars(el) {
+        const text = el.textContent;
+        el.textContent = "";
+        const spans = [];
+        for (const ch of text) {
+          const span = document.createElement("span");
+          span.className = "char";
+          span.textContent = ch === " " ? " " : ch;
+          el.appendChild(span);
+          spans.push(span);
+        }
+        return spans;
+      }
+
+      const s1Chars = splitChars(document.getElementById("s1-text"));
+      const s4Chars = splitChars(document.getElementById("s4-text"));
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Seam law: every cut travels leftward ("the current"), partial travel
+      // (~230px = ~12% of 1920), mirrored power4 eases, opacity fade-trick.
+      const TRAVEL = 230;
+
+      function seamExit(target, t) {
+        tl.to(target, { x: -TRAVEL, duration: 0.3, ease: "power4.in" }, t);
+        tl.to(target, { opacity: 0, duration: 0.09, ease: "none" }, t);
+      }
+      function seamEntry(target, t) {
+        tl.fromTo(
+          target,
+          { x: TRAVEL, opacity: 0.35 },
+          { x: 0, opacity: 1, duration: 0.35, ease: "power4.out" },
+          t
+        );
+      }
+
+      // ---------------------------------------------------------------
+      // SCENE 1 — Hook (0.0 - 3.0)
+      // ---------------------------------------------------------------
+      // s1-body has no incoming seam (film open) — reveal it directly at t=0.
+      tl.set("#s1-body", { x: 0, opacity: 1 }, 0);
+
+      // Cursor sweeps left -> right across the line (as a transform, not `left`,
+      // so it stays sub-pixel smooth under seek-by-frame capture); characters
+      // flinch up and spring back in reading order as the cursor passes them.
+      tl.fromTo("#s1-cursor", { x: 0 }, { x: 1580, duration: 1.75, ease: "none" }, 0.25);
+      tl.to(s1Chars, { y: -16, duration: 0.12, ease: "power2.out", stagger: { each: 0.032, from: "start" } }, 0.35);
+      tl.to(s1Chars, { y: 0, duration: 0.34, ease: "back.out(1.5)", stagger: { each: 0.032, from: "start" } }, 0.5);
+      // cursor continues off the right edge, picking up exactly where the sweep ends
+      tl.to("#s1-cursor", { x: 2060, duration: 0.3, ease: "power2.in" }, 2.0);
+
+      // seam 1 exit -> scene 2 (cut ~2.75)
+      seamExit("#s1-body", 2.65);
+
+      // ---------------------------------------------------------------
+      // SCENE 2 — Label (2.5 - 4.8)
+      // ---------------------------------------------------------------
+      seamEntry("#s2-body", 2.5);
+      tl.fromTo("#s2-text", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 2.65);
+      seamExit("#s2-body", 4.45);
+
+      // ---------------------------------------------------------------
+      // SCENE 3 — Hero recreate (4.3 - 9.44)
+      // ---------------------------------------------------------------
+      seamEntry("#s3-body", 4.3);
+
+      // Phrase cascade — mirrors the real site's fadeUp/staggerPhrase values
+      // (DISTANCE 24px, DURATION.base 0.5s, PHRASE_STAGGER 0.12s).
+      const heroPhrase = ["#s3-eyebrow", "#s3-headline", "#s3-subhead", "#s3-cta"];
+      gsap.set(heroPhrase, { y: 24, opacity: 0 });
+      tl.to(heroPhrase, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out", stagger: 0.12 }, 4.65);
+
+      // Network graphic: edges draw in, then nodes pop in, accent node last.
+      const edges = ["#s3-edge-0", "#s3-edge-1", "#s3-edge-2", "#s3-edge-3", "#s3-edge-4", "#s3-edge-5", "#s3-edge-6"];
+      const nodes = ["#s3-node-0", "#s3-node-1", "#s3-node-2", "#s3-node-3", "#s3-node-4"];
+
+      const GRAPHIC_START = 6.3;
+      edges.forEach((edge, i) => {
+        const len = document.querySelector(edge).getTotalLength();
+        gsap.set(edge, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(edge, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, GRAPHIC_START + i * 0.08);
+      });
+      gsap.set(nodes.concat("#s3-node-accent"), { opacity: 0, scale: 0.4, transformOrigin: "center" });
+      tl.to(nodes, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", stagger: 0.12 }, GRAPHIC_START + 0.9);
+      // accent node lands last, beat-locked to the vol-9 track's 8.44s strong cue
+      tl.to("#s3-node-accent", { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.7)" }, 8.02); // beat-locked: 8.44s landing
+
+      // stillness-before-climax: 0.5s held beat after the accent node lands, then cut
+      seamExit("#s3-body", 9.14);
+
+      // ---------------------------------------------------------------
+      // SCENE 4 — Dragon cursor, closer pass (8.94 - 13.14)
+      // ---------------------------------------------------------------
+      seamEntry("#s4-body", 8.94);
+
+      tl.fromTo("#s4-cursor", { x: 0 }, { x: 1810, duration: 1.7, ease: "none" }, 9.29);
+      tl.to(s4Chars, { y: -22, duration: 0.13, ease: "power2.out", stagger: { each: 0.045, from: "start" } }, 9.39);
+      tl.to(s4Chars, { y: 0, duration: 0.36, ease: "back.out(1.5)", stagger: { each: 0.045, from: "start" } }, 9.54);
+      tl.to("#s4-cursor", { x: 2060, duration: 0.3, ease: "power2.in" }, 10.99);
+
+      tl.fromTo("#s4-caption", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 10.94);
+
+      seamExit("#s4-body", 12.84);
+
+      // ---------------------------------------------------------------
+      // SCENE 5 — Outro (12.64 - 16.54)
+      // ---------------------------------------------------------------
+      seamEntry("#s5-body", 12.64);
+
+      const outroPhrase = ["#s5-name", "#s5-role", "#s5-tagline"];
+      gsap.set(outroPhrase, { y: 20, opacity: 0 });
+      tl.to(outroPhrase, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.12 }, 12.99);
+
+      // music fade-out under the last second
+      tl.to("#bgm", { volume: 0, duration: 1.0, ease: "none" }, 15.54);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
