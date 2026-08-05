@@ -186,9 +186,14 @@ export function Section({ id, title, eyebrow, children, className = '' }: Sectio
     <section id={id} className={`scroll-mt-20 py-24 ${className}`}>
       <motion.div
         variants={staggerContainer}
+        // Reduced motion: initial={false} + animate renders straight at the
+        // visible state with no animation. Do NOT keep whileInView here —
+        // it would hold children at `hidden` until the viewport trigger,
+        // which is the flash-of-invisible-content this branch exists to avoid.
         initial={reduceMotion ? false : 'hidden'}
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
+        {...(reduceMotion
+          ? { animate: 'visible' as const }
+          : { whileInView: 'visible' as const, viewport: { once: true, amount: 0.2 } })}
         className="mx-auto max-w-5xl px-6"
       >
         {eyebrow && (
@@ -211,8 +216,8 @@ export function Section({ id, title, eyebrow, children, className = '' }: Sectio
 
 Notes for the implementer:
 - `scroll-mt-20` keeps anchors from landing under the sticky nav.
-- `initial={false}` under reduced motion makes children render in their `visible` state immediately — no animation, no flash of hidden content.
 - Children that should reveal in sequence use `variants={fadeUp}` on themselves; the container's stagger drives them.
+- Variant propagation travels through React context, so a plain `<div>` or `<ul>` between this container and its `motion.*` children does not break the stagger. Later tasks rely on that — don't "fix" it by converting intermediate wrappers to motion components.
 
 - [ ] **Step 2: Typecheck**
 
