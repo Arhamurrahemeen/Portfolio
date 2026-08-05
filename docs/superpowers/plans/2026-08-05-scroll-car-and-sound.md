@@ -463,16 +463,20 @@ Immediately after the existing `useEffect(() => { ... }, [])` block that sets up
 ```tsx
   // Play the section's note when the active section changes. This piggybacks
   // on the observer above rather than adding a second one.
-  const isFirstSection = useRef(true)
+  //
+  // Compare against the previous value rather than consuming a "first run"
+  // boolean: main.tsx enables StrictMode, which double-invokes effect setup on
+  // mount, and a boolean guard is spent by the first invocation — letting the
+  // second fire a note on page load, the exact thing the guard exists to
+  // prevent. Both invocations observe the same `active`, so this skips cleanly.
+  const prevActive = useRef<SectionId | null>(null)
   const lastNoteAt = useRef(0)
 
   useEffect(() => {
-    // `active` initialises to 'hero', so without this guard the site would
-    // try to play a note on mount, before any user gesture.
-    if (isFirstSection.current) {
-      isFirstSection.current = false
-      return
-    }
+    const previous = prevActive.current
+    prevActive.current = active
+    if (previous === null || previous === active) return
+
     // A fast scroll or a nav jump can change the active section several times
     // in quick succession; without a throttle that machine-guns.
     const now = performance.now()
