@@ -12,3 +12,4 @@ Images/
 # Subagent-driven-development scratch (ledgers, briefs, review packages)
 .superpowers/
 brag-output/
+tsconfig.tsbuildinfo
