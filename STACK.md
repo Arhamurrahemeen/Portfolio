@@ -66,16 +66,32 @@ to attach to.
    - Review notes (read before extending — covers a Framer Motion stagger
      claim that is false, and why project cards are deliberately
      non-interactive): `docs/superpowers/task-logs/content-buildout-review-notes.md`
-2. **Edge-lane car** (direction recorded, not spec'd) — side-profile car on
-   a thin vertical road pinned to the right page edge; position maps to
-   scroll progress, `sections.ts` entries are its checkpoints. A real
-   progress indicator, never overlapping content.
-3. **Audio layer** (direction recorded, not spec'd) — percussive click on
-   buttons/cards, plus one note of a chord voicing per section entering the
-   viewport, played from Arham's own recorded guitar and indexed off
-   `sections.ts`, so scrolling the site plays a phrase. This is what "music
-   elements" resolves to. Blocked on Arham recording ~8 guitar samples,
-   which is why the car ships first.
+2. **Edge-lane car + audio layer** — **built and reviewed.** Shipped
+   together, because synthesising the audio in-browser removed the one
+   blocker (recording guitar samples).
+   - Car: side-profile SVG on a thin road pinned to the right page edge,
+     position mapped to scroll progress, `sections.ts` entries as
+     checkpoints that tint once passed, a lean into direction changes and a
+     brake light. `aria-hidden` — the nav already announces position.
+   - Audio: a filtered-noise press click delivered by ONE delegated
+     `pointerdown` listener (so no component wires it up), plus one
+     Karplus-Strong plucked-string note per section, synthesised at runtime
+     with no asset files, playing Em add9 as you scroll. On by default;
+     nothing can sound before a real gesture.
+   - Spec: `docs/superpowers/specs/2026-08-05-scroll-car-and-sound-design.md`
+   - Plan: `docs/superpowers/plans/2026-08-05-scroll-car-and-sound.md`
+   - **Review notes — read before touching `ScrollCar.tsx` or
+     `src/lib/audio.ts`:**
+     `docs/superpowers/task-logs/car-and-sound-review-notes.md`. Records
+     three runtime bugs no static review caught (Framer cannot interpolate
+     mixed CSS units; `useVelocity` on scroll progress is fractions-of-page
+     per second, not pixels; scheduling on a suspended `AudioContext` stacks
+     every note at t=0 to fire at once), why StrictMode defeats
+     "first run" boolean ref guards, and why `document.hidden` makes
+     JS-driven browser measurement of this code untrustworthy.
+
+Swapping the synthesised pluck for Arham's own guitar recordings remains a
+later option — it is one function behind the existing `playNote` interface.
 
 Settled alongside: still **no** dedicated hobbies section. Music and cars
 are expressed through how the site behaves — now literally, not only
