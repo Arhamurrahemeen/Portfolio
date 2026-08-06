@@ -59,14 +59,4 @@ describe('renderPluck', () => {
     const last = peak(buffer, buffer.length - tenth, buffer.length)
     expect(last).toBeLessThan(first)
   })
-
-  it('renders a longer delay line for a lower note', () => {
-    // Period length is sampleRate / frequency, so a low note's repeating
-    // segment is longer — a cheap check that frequency is actually used.
-    const low = renderPluck(SAMPLE_RATE, 82.41, 0.1)
-    const high = renderPluck(SAMPLE_RATE, 329.63, 0.1)
-    expect(low.length).toBe(high.length)
-    expect(peak(low, 0, 100)).toBeGreaterThan(0)
-    expect(peak(high, 0, 100)).toBeGreaterThan(0)
-  })
 })

@@ -77,7 +77,7 @@ export function Nav() {
       className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/80 border-b border-[var(--color-border)]"
     >
       <div className="mx-auto max-w-5xl px-6 h-14 flex items-center gap-6">
-        <ul className="flex items-center gap-6 overflow-x-auto">
+        <ul className="flex items-center gap-6 overflow-x-auto py-2">
           {SECTIONS.map((section) => (
             <li key={section.id}>
               <a

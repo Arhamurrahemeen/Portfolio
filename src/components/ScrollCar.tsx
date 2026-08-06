@@ -53,9 +53,13 @@ export function ScrollCar() {
   const top = useTransform(progress, [0, 1], ['0%', '100%'])
   // Hooks always run; the reduced-motion branch is applied at the style site
   // below so the lean is dropped without conditionally calling a hook.
-  const rotate = useTransform(velocity, [-2, 2], [MAX_LEAN, -MAX_LEAN], { clamp: true })
+  // Input range is in fractions-of-page per second, NOT pixels: ±0.35 is about
+  // 1500px/s on a page this length. A range like ±2 would need ~8500px/s and
+  // the lean would never be visible.
+  const rotate = useTransform(velocity, [-0.35, 0.35], [MAX_LEAN, -MAX_LEAN], { clamp: true })
 
   const [checkpoints, setCheckpoints] = useState<number[]>([])
+  const [passedCount, setPassedCount] = useState(0)
 
   useEffect(() => {
     const measure = () => {
@@ -76,6 +80,11 @@ export function ScrollCar() {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
+  useMotionValueEvent(progress, 'change', (value) => {
+    const count = checkpoints.filter((offset) => offset <= value).length
+    setPassedCount((previous) => (previous === count ? previous : count))
+  })
+
   return (
     // aria-hidden: the nav already announces position via aria-current.
     // Exposing this too would make a screen reader report it twice.
@@ -87,23 +96,28 @@ export function ScrollCar() {
     >
       <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[var(--color-border)]" />
 
-      {checkpoints.map((offset, index) => (
-        <span
-          key={SECTIONS[index].id}
-          style={{ top: `${offset * 100}%` }}
-          className="absolute left-1/2 h-px w-1.5 -translate-x-1/2 bg-[var(--color-border)]"
-        />
-      ))}
-
       {/* The travel range is a pure percentage so Framer can interpolate it;
           the half-height inset lives on this wrapper instead. Do NOT fold the
           inset back into the transform as 'calc(100% - Npx)' — Framer cannot
           interpolate a px string against a calc() string and silently pins the
-          value to the end of the range, which stops the car dead. */}
+          value to the end of the range, which stops the car dead. The
+          checkpoint ticks live in this same wrapper (not the outer div) so
+          they share the car's coordinate space — otherwise the car and the
+          final tick disagree by CAR_HALF_HEIGHT and the car stops short. */}
       <div
         className="absolute inset-x-0"
         style={{ top: CAR_HALF_HEIGHT, bottom: CAR_HALF_HEIGHT }}
       >
+        {checkpoints.map((offset, index) => (
+          <span
+            key={SECTIONS[index].id}
+            style={{ top: `${offset * 100}%` }}
+            className={`absolute left-1/2 h-px w-1.5 -translate-x-1/2 ${
+              index < passedCount ? 'bg-[var(--color-accent-500)]' : 'bg-[var(--color-border)]'
+            }`}
+          />
+        ))}
+
         {/* x/y are Framer transforms, not Tailwind classes: a -translate-x-1/2
             class would be overwritten by Framer's inline transform. */}
         <motion.div

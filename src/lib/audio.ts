@@ -80,9 +80,12 @@ export function playNote(index: number): void {
   if (muted) return
   const midi = VOICING_MIDI[index]
   if (midi === undefined) return
-  const ctx = getContext()
-  if (!ctx) return
-  void ctx.resume()
+  // Only play on an already-running context. Creating or resuming one here
+  // would build an AudioContext with no user gesture, and scheduling on a
+  // suspended context pins every note at currentTime 0 — they would then all
+  // fire together on the visitor's first press and clip the output.
+  if (!context || context.state !== 'running') return
+  const ctx = context
 
   // Render each note once and reuse the buffer — Karplus-Strong over two
   // seconds is ~88k samples, not something to recompute per scroll.
