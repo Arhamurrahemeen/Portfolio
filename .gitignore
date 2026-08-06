@@ -13,3 +13,7 @@ Images/
 .superpowers/
 brag-output/
 tsconfig.tsbuildinfo
+
+# Design handoff reference material — prototype .dc.html doesn't run in a
+# normal browser, and PNGs live in src/assets/ once pulled into the codebase
+design_handoff_scroll_portfolio/
