@@ -18,8 +18,9 @@ export default function App() {
   }, [])
 
   return (
-    // lg:pr-14 reserves the right-edge lane that ScrollCar occupies.
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] lg:pr-14">
+    // lg:pr-24 reserves the right-edge lane that ScrollCar occupies:
+    // its right-5 offset (20px) plus the 56px road, plus a gap.
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] lg:pr-24">
       <Nav />
       <main>
         <HeroSection />

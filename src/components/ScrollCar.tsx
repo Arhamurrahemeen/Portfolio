@@ -9,17 +9,28 @@ import {
   useVelocity,
 } from 'framer-motion'
 import { SECTIONS } from '../content/sections'
+import rx7 from '../assets/rx7-top.png'
 
 // Softer than SPRING_SNAPPY — the car should glide down the lane, not snap.
 const CAR_SPRING = { stiffness: 120, damping: 20 }
 const BRAKE_MS = 400
 const VELOCITY_STOP = 0.05
-const MAX_LEAN = 8
-// Half the CarSvg's 14px height. The car is centred on its `top` position via
-// y: '-50%', so the wrapper that bounds its 0%-100% travel range has to inset
-// by this much at both ends or the car hangs off the road's endpoints —
-// visible at rest on page load.
-const CAR_HALF_HEIGHT = 7
+// The art is a top-down RX-7, so the tilt reads as a steering angle rather than
+// a side-view body roll — it needs more travel than the old profile SVG did.
+const MAX_LEAN = 12
+// The image's natural aspect is 220x96, and it is rotated a quarter turn to
+// point down the road, so this is its on-screen HEIGHT and 96/220 of it is the
+// on-screen width (~45px inside a 56px road).
+const CAR_LENGTH = 104
+// The car is centred on its `top` position via y: '-50%', so the wrapper that
+// bounds its 0%-100% travel range has to inset by half its length at both ends
+// or the car hangs off the road's endpoints — visible at rest on page load.
+const CAR_HALF_LENGTH = CAR_LENGTH / 2
+// One dash + one gap = 24px. The centre line streams against the car's travel
+// so the road reads as moving rather than as a static ruler.
+const DASH_GRADIENT =
+  'repeating-linear-gradient(to bottom, var(--color-border) 0 10px, transparent 10px 24px)'
+const DASH_TRAVEL = 480
 
 export function ScrollCar() {
   const reduceMotion = useReducedMotion() ?? false
@@ -57,6 +68,9 @@ export function ScrollCar() {
   // 1500px/s on a page this length. A range like ±2 would need ~8500px/s and
   // the lean would never be visible.
   const rotate = useTransform(velocity, [-0.35, 0.35], [MAX_LEAN, -MAX_LEAN], { clamp: true })
+  // Pure px strings, for the same reason the travel range below is a pure
+  // percentage — Framer cannot interpolate mixed CSS units.
+  const dashOffset = useTransform(progress, [0, 1], ['0px', `${-DASH_TRAVEL}px`])
 
   const [checkpoints, setCheckpoints] = useState<number[]>([])
   const [passedCount, setPassedCount] = useState(0)
@@ -92,27 +106,38 @@ export function ScrollCar() {
     // car overlapping content is worse than no car.
     <div
       aria-hidden="true"
-      className="hidden lg:block fixed right-5 top-24 bottom-8 w-6 pointer-events-none z-40"
+      className="hidden lg:block fixed right-5 top-24 bottom-8 w-14 pointer-events-none z-40"
     >
-      <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[var(--color-border)]" />
+      <div className="absolute inset-0 rounded-[var(--radius-sm)] border-x border-[var(--color-border)] bg-[var(--color-bg-subtle)]" />
+
+      {/* left-[calc(50%-1px)] rather than a -translate-x-1/2 class: this is a
+          motion component, and a Tailwind transform utility on one of those is
+          overwritten by Framer's own inline transform. */}
+      <motion.div
+        className="absolute inset-y-0 left-[calc(50%-1px)] w-0.5"
+        style={{
+          backgroundImage: DASH_GRADIENT,
+          backgroundPositionY: reduceMotion ? 0 : dashOffset,
+        }}
+      />
 
       {/* The travel range is a pure percentage so Framer can interpolate it;
-          the half-height inset lives on this wrapper instead. Do NOT fold the
+          the half-length inset lives on this wrapper instead. Do NOT fold the
           inset back into the transform as 'calc(100% - Npx)' — Framer cannot
           interpolate a px string against a calc() string and silently pins the
           value to the end of the range, which stops the car dead. The
-          checkpoint ticks live in this same wrapper (not the outer div) so
+          checkpoint markers live in this same wrapper (not the outer div) so
           they share the car's coordinate space — otherwise the car and the
-          final tick disagree by CAR_HALF_HEIGHT and the car stops short. */}
+          final marker disagree by CAR_HALF_LENGTH and the car stops short. */}
       <div
         className="absolute inset-x-0"
-        style={{ top: CAR_HALF_HEIGHT, bottom: CAR_HALF_HEIGHT }}
+        style={{ top: CAR_HALF_LENGTH, bottom: CAR_HALF_LENGTH }}
       >
         {checkpoints.map((offset, index) => (
           <span
             key={SECTIONS[index].id}
             style={{ top: `${offset * 100}%` }}
-            className={`absolute left-1/2 h-px w-1.5 -translate-x-1/2 ${
+            className={`absolute inset-x-1 h-0.5 ${
               index < passedCount ? 'bg-[var(--color-accent-500)]' : 'bg-[var(--color-border)]'
             }`}
           />
@@ -124,28 +149,33 @@ export function ScrollCar() {
           style={{ top, rotate: reduceMotion ? 0 : rotate, x: '-50%', y: '-50%' }}
           className="absolute left-1/2"
         >
-          <CarSvg braking={braking} />
+          <Car braking={braking} />
         </motion.div>
       </div>
     </div>
   )
 }
 
-function CarSvg({ braking }: { braking: boolean }) {
+function Car({ braking }: { braking: boolean }) {
   return (
-    <svg width="24" height="14" viewBox="0 0 24 14" fill="none">
-      <path
-        d="M1.5 10h21V7.8c0-.9-.6-1.6-1.4-1.8L17 5l-3-2.4c-.4-.4-1-.6-1.5-.6h-4c-.7 0-1.3.35-1.65 1L5 5.6l-2.1.6c-.9.2-1.4.9-1.4 1.7z"
-        fill="var(--color-fg)"
+    // The quarter turn lives here rather than on the motion value above,
+    // because that one is zeroed under reduced motion — folding the two
+    // together would leave the car driving sideways for those visitors.
+    // Tailwind v4 emits this as the standalone `rotate` property, so it
+    // composes with the parent's transform instead of replacing it.
+    // Negative, not positive: the art's nose points left, and screen-space Y
+    // grows downward, so a +90deg (clockwise) turn would aim it up the road.
+    <div className="relative -rotate-90">
+      {/* max-w-none: preflight caps images at 100% of their container, and
+          this one is positioned in a box with no width of its own. */}
+      <img src={rx7} alt="" width={CAR_LENGTH} className="block max-w-none" />
+      {/* Brake light. The rear is the right edge before the quarter turn, and
+          living inside the rotated wrapper means it tracks the car for free.
+          The art is a flat PNG, so this is an overlay rather than a recolour. */}
+      <div
+        className="absolute top-1/2 -right-0.5 h-5 w-3 -translate-y-1/2 rounded-full bg-[var(--color-accent-500)] blur-[4px] transition-opacity duration-150"
+        style={{ opacity: braking ? 1 : 0 }}
       />
-      <circle cx="6" cy="11" r="2" fill="var(--color-fg)" />
-      <circle cx="18" cy="11" r="2" fill="var(--color-fg)" />
-      <circle
-        cx="2.2"
-        cy="8"
-        r="0.9"
-        fill={braking ? 'var(--color-accent-500)' : 'var(--color-border)'}
-      />
-    </svg>
+    </div>
   )
 }
