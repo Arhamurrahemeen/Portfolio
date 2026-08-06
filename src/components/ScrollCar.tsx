@@ -16,8 +16,9 @@ const BRAKE_MS = 400
 const VELOCITY_STOP = 0.05
 const MAX_LEAN = 8
 // Half the CarSvg's 14px height. The car is centred on its `top` position via
-// y: '-50%', so the travel range has to inset by this much at both ends or the
-// car hangs off the road's endpoints — visible at rest on page load.
+// y: '-50%', so the wrapper that bounds its 0%-100% travel range has to inset
+// by this much at both ends or the car hangs off the road's endpoints —
+// visible at rest on page load.
 const CAR_HALF_HEIGHT = 7
 
 export function ScrollCar() {
@@ -49,11 +50,7 @@ export function ScrollCar() {
 
   useEffect(() => () => clearTimeout(brakeTimer.current), [])
 
-  const top = useTransform(
-    progress,
-    [0, 1],
-    [`${CAR_HALF_HEIGHT}px`, `calc(100% - ${CAR_HALF_HEIGHT}px)`],
-  )
+  const top = useTransform(progress, [0, 1], ['0%', '100%'])
   // Hooks always run; the reduced-motion branch is applied at the style site
   // below so the lean is dropped without conditionally calling a hook.
   const rotate = useTransform(velocity, [-2, 2], [MAX_LEAN, -MAX_LEAN], { clamp: true })
@@ -98,14 +95,24 @@ export function ScrollCar() {
         />
       ))}
 
-      {/* x/y are Framer transforms, not Tailwind classes: a -translate-x-1/2
-          class would be overwritten by Framer's inline transform. */}
-      <motion.div
-        style={{ top, rotate: reduceMotion ? 0 : rotate, x: '-50%', y: '-50%' }}
-        className="absolute left-1/2"
+      {/* The travel range is a pure percentage so Framer can interpolate it;
+          the half-height inset lives on this wrapper instead. Do NOT fold the
+          inset back into the transform as 'calc(100% - Npx)' — Framer cannot
+          interpolate a px string against a calc() string and silently pins the
+          value to the end of the range, which stops the car dead. */}
+      <div
+        className="absolute inset-x-0"
+        style={{ top: CAR_HALF_HEIGHT, bottom: CAR_HALF_HEIGHT }}
       >
-        <CarSvg braking={braking} />
-      </motion.div>
+        {/* x/y are Framer transforms, not Tailwind classes: a -translate-x-1/2
+            class would be overwritten by Framer's inline transform. */}
+        <motion.div
+          style={{ top, rotate: reduceMotion ? 0 : rotate, x: '-50%', y: '-50%' }}
+          className="absolute left-1/2"
+        >
+          <CarSvg braking={braking} />
+        </motion.div>
+      </div>
     </div>
   )
 }
