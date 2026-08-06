@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { computeCharacterLayout, type PositionedChar } from './characterLayout'
-import { usePointerRepulsion } from './usePointerRepulsion'
 import { falloff } from './falloff'
-import { DragonCursor } from './DragonCursor'
 
 const RADIUS = 80
 const STRENGTH = 24
@@ -11,14 +9,27 @@ const SPRING = { stiffness: 300, damping: 20 }
 
 interface DragonCursorTextProps {
   text: string
+  /** The dragon's position, in this component's own coordinate space. */
+  originX: MotionValue<number>
+  originY: MotionValue<number>
+  /** True while the flight is running and the per-character layer is shown. */
+  showDecorative: boolean
 }
 
-export function DragonCursorText({ text }: DragonCursorTextProps) {
+/**
+ * The paragraph and its scatterable per-character twin. DragonScene owns the
+ * flight and the dragon itself; this only renders text that gets shoved out of
+ * the way by whatever position it is handed.
+ */
+export function DragonCursorText({
+  text,
+  originX,
+  originY,
+  showDecorative,
+}: DragonCursorTextProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const paragraphRef = useRef<HTMLParagraphElement>(null)
   const [chars, setChars] = useState<PositionedChar[]>([])
-  const { mouseX, mouseY, active } = usePointerRepulsion(containerRef)
-
   const reduceMotion = useReducedMotion() ?? false
 
   useEffect(() => {
@@ -50,14 +61,8 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
     }
   }, [text, reduceMotion])
 
-  const showDecorative = active && !reduceMotion
-
   return (
-    <div
-      ref={containerRef}
-      className="relative"
-      style={{ cursor: showDecorative ? 'none' : 'auto' }}
-    >
+    <div ref={containerRef} className="relative">
       <p
         ref={paragraphRef}
         className="text-base leading-6"
@@ -73,9 +78,8 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
           style={{ opacity: showDecorative ? 1 : 0, transition: 'opacity 0.2s' }}
         >
           {chars.map((char, index) => (
-            <Character key={index} char={char} mouseX={mouseX} mouseY={mouseY} />
+            <Character key={index} char={char} originX={originX} originY={originY} />
           ))}
-          <DragonCursor mouseX={mouseX} mouseY={mouseY} visible={showDecorative} />
         </div>
       )}
     </div>
@@ -84,17 +88,17 @@ export function DragonCursorText({ text }: DragonCursorTextProps) {
 
 function Character({
   char,
-  mouseX,
-  mouseY,
+  originX,
+  originY,
 }: {
   char: PositionedChar
-  mouseX: MotionValue<number>
-  mouseY: MotionValue<number>
+  originX: MotionValue<number>
+  originY: MotionValue<number>
 }) {
-  const rawOffset = useTransform([mouseX, mouseY], (latest) => {
-    const [mx, my] = latest as [number, number]
-    const dx = char.x - mx
-    const dy = char.y - my
+  const rawOffset = useTransform([originX, originY], (latest) => {
+    const [ox, oy] = latest as [number, number]
+    const dx = char.x - ox
+    const dy = char.y - oy
     const distance = Math.hypot(dx, dy)
     if (distance === 0) return { x: 0, y: 0 }
     const push = falloff(distance, { radius: RADIUS, strength: STRENGTH })
