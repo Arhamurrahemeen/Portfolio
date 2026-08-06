@@ -10,13 +10,25 @@ const CLICK_RELEASE = 0.05
 let context: AudioContext | null = null
 let pluckCache: (AudioBuffer | undefined)[] = []
 
-function loadMuted(): boolean {
-  // Private-mode browsers throw on localStorage access; sound-on is the default.
+function readStored(): string | null {
+  // Private-mode browsers throw on localStorage access.
   try {
-    return localStorage.getItem(STORAGE_KEY) === '1'
+    return localStorage.getItem(STORAGE_KEY)
   } catch {
-    return false
+    return null
   }
+}
+
+function loadMuted(): boolean {
+  // Silent until asked for: a visitor who has never chosen gets no sound, and
+  // SoundToggle pulses to invite the choice. Only an explicit '0' unmutes, so
+  // a returning visitor keeps whichever side they picked.
+  return readStored() !== '0'
+}
+
+// Whether the visitor has ever made a choice. Drives the toggle's pulse.
+export function hasChosen(): boolean {
+  return readStored() !== null
 }
 
 let muted = loadMuted()
@@ -103,6 +115,18 @@ export function playNote(index: number): void {
   gain.gain.value = NOTE_GAIN
   source.connect(gain).connect(ctx.destination)
   source.start()
+}
+
+// Called when the visitor unmutes. This cannot be left to the delegated
+// listener below: pointerdown fires before click, so at that moment `muted` is
+// still true and playClick() returns without ever building a context. playNote
+// then refuses to create or resume one itself (see above), so every section
+// note would silently no-op forever. resume() is async, hence the then() —
+// scheduling before the context is running is exactly the clipping bug.
+export function unlockAudio(): void {
+  void getContext()
+    ?.resume()
+    .then(() => playNote(0))
 }
 
 let initialised = false
