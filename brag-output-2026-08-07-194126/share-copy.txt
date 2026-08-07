@@ -1,0 +1,1 @@
+My portfolio has an oscilloscope for a scrollbar — a trace line pulses and a plucked guitar note fires every time you scroll past a section. Also, I'm building TwinLab: sensors that WhatsApp you before your factory gear dies.
