@@ -81,3 +81,14 @@ body {
     opacity: 0;
   }
 }
+
+@keyframes scroll-tick {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
