@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLerpedPointer } from '../lib/pointer'
 
 const HITBOX_SCALE = 2.4
@@ -10,19 +10,30 @@ const REPEL_TEXT_SELECTOR = '[data-repel-text]'
 const REPEL_SCALE = 1.7
 
 export function CustomCursor() {
-  const reduceMotion = useReducedMotion() ?? false
-  const [enabled, setEnabled] = useState(false)
+  // framer-motion's useReducedMotion() only reads the media query once at
+  // mount and never subscribes to changes, so a mid-session OS/DevTools
+  // toggle wouldn't be caught. Track both queries ourselves via matchMedia
+  // `change` listeners so either one flipping re-evaluates `enabled`.
+  const [pointerFine, setPointerFine] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(false)
   const [scale, setScale] = useState(1)
   const { x, y } = useLerpedPointer()
+  const enabled = pointerFine && !reduceMotion
 
   useEffect(() => {
-    if (reduceMotion) return
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
-    setEnabled(fine.matches)
-    const handleChange = () => setEnabled(fine.matches)
-    fine.addEventListener('change', handleChange)
-    return () => fine.removeEventListener('change', handleChange)
-  }, [reduceMotion])
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPointerFine(fine.matches)
+    setReduceMotion(motionQuery.matches)
+    const handleFineChange = () => setPointerFine(fine.matches)
+    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
+    fine.addEventListener('change', handleFineChange)
+    motionQuery.addEventListener('change', handleMotionChange)
+    return () => {
+      fine.removeEventListener('change', handleFineChange)
+      motionQuery.removeEventListener('change', handleMotionChange)
+    }
+  }, [])
 
   useEffect(() => {
     if (!enabled) return
