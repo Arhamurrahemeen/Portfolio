@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { computeCharacterLayout, type PositionedChar } from './characterLayout'
-import { falloff } from './falloff'
+import { computeCharacterLayout, type PositionedChar } from '../repel-text/characterLayout'
+import { falloff } from '../repel-text/falloff'
 
 const RADIUS = 80
 const STRENGTH = 24
