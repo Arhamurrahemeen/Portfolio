@@ -1,6 +1,5 @@
 // Single source of truth for the page's section order.
-// Read by: Nav (links + active highlight), and — once spec'd — the
-// edge-lane car's scroll checkpoints and the audio layer's note index.
+// Read by: Nav (links + active highlight) and the audio layer's note index.
 // Keep ids in sync with the `id` prop passed to <Section>.
 export const SECTIONS = [
   { id: 'hero', label: 'Home' },
