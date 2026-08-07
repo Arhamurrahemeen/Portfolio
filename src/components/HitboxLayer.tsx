@@ -1,7 +1,7 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { playHitbox } from '../lib/audio'
-import { MOTION_ENERGY } from '../lib/motion'
+import { MOTION_ENERGY, useLiveReducedMotion } from '../lib/motion'
 
 interface Rect {
   left: number
@@ -27,39 +27,23 @@ interface Burst {
 let nextId = 0
 
 export function HitboxLayer() {
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught (same bug fixed in CustomCursor). Track it
-  // ourselves via a matchMedia `change` listener instead.
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const [ring, setRing] = useState<Rect | null>(null)
   const [bursts, setBursts] = useState<Burst[]>([])
+  // Tracks the currently-hovered hitbox element so scroll/resize can
+  // recompute the ring without waiting for a fresh pointerover.
+  const hoveredRef = useRef<HTMLElement | null>(null)
 
+  // Click sound: wired regardless of reduced motion. audio.ts's delegated
+  // pointerdown listener defers to this one for every [data-hitbox] element,
+  // so if this effect bailed out under reduced motion those elements would
+  // get no sound at all — only the burst/ring visuals below are motion-gated.
   useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleMotionChange)
-    return () => motionQuery.removeEventListener('change', handleMotionChange)
-  }, [])
-
-  useEffect(() => {
-    if (reduceMotion) return
-
-    const handleOver = (event: PointerEvent) => {
-      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-hitbox]')
-      if (!target) {
-        setRing(null)
-        return
-      }
-      const rect = target.getBoundingClientRect()
-      setRing({ left: rect.left, top: rect.top, width: rect.width, height: rect.height })
-    }
-
     const handleDown = (event: PointerEvent) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-hitbox]')
       if (!target) return
       playHitbox()
+      if (reduceMotion) return
 
       const count = Math.round((5 + Math.random() * 7) * MOTION_ENERGY)
       const particles: Particle[] = Array.from({ length: count }, () => ({
@@ -75,11 +59,51 @@ export function HitboxLayer() {
       }, 500)
     }
 
-    document.addEventListener('pointerover', handleOver)
     document.addEventListener('pointerdown', handleDown)
+    return () => document.removeEventListener('pointerdown', handleDown)
+  }, [reduceMotion])
+
+  // Hover ring: purely visual, skipped under reduced motion. While hovering
+  // a hitbox element, also recompute its position on scroll/resize (not just
+  // fresh pointerover) so the ring doesn't detach from a moving element —
+  // the listeners are attached only while something is hovered.
+  useEffect(() => {
+    if (reduceMotion) return
+
+    const updateRingFor = (target: HTMLElement) => {
+      const rect = target.getBoundingClientRect()
+      setRing({ left: rect.left, top: rect.top, width: rect.width, height: rect.height })
+    }
+
+    const handleScrollOrResize = () => {
+      if (hoveredRef.current) updateRingFor(hoveredRef.current)
+    }
+
+    const handleOver = (event: PointerEvent) => {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-hitbox]')
+      if (!target) {
+        if (hoveredRef.current) {
+          hoveredRef.current = null
+          setRing(null)
+          window.removeEventListener('scroll', handleScrollOrResize)
+          window.removeEventListener('resize', handleScrollOrResize)
+        }
+        return
+      }
+      if (!hoveredRef.current) {
+        window.addEventListener('scroll', handleScrollOrResize, { passive: true })
+        window.addEventListener('resize', handleScrollOrResize, { passive: true })
+      }
+      hoveredRef.current = target
+      updateRingFor(target)
+    }
+
+    document.addEventListener('pointerover', handleOver)
     return () => {
       document.removeEventListener('pointerover', handleOver)
-      document.removeEventListener('pointerdown', handleDown)
+      window.removeEventListener('scroll', handleScrollOrResize)
+      window.removeEventListener('resize', handleScrollOrResize)
+      hoveredRef.current = null
     }
   }, [reduceMotion])
 

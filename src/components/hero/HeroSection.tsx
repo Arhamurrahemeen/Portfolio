@@ -1,35 +1,23 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { DURATION, EASE, MOTION_ENERGY, fadeUp, staggerPhrase } from '../../lib/motion'
+import { DURATION, EASE, MOTION_ENERGY, fadeUp, staggerPhrase, useLiveReducedMotion } from '../../lib/motion'
 import { useMagnetic } from '../../lib/magnetic'
 import heroProcessor from '../../assets/hero-processor.png'
 
 const HERO_WORD = 'THINK'
 
 export function HeroSection() {
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught. Track it ourselves via a matchMedia `change`
-  // listener instead — same fix applied in CustomCursor.tsx and HitboxLayer.tsx.
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const { scrollY } = useScroll()
   const wordmarkY = useTransform(scrollY, (value) => value * 0.18 * MOTION_ENERGY)
   const imageY = useTransform(scrollY, (value) => value * -0.08 * MOTION_ENERGY)
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleMotionChange)
-    return () => motionQuery.removeEventListener('change', handleMotionChange)
-  }, [])
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
       {!reduceMotion && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-[var(--font-display)] font-extrabold leading-none text-[min(30vw,340px)] text-[oklch(90%_0.005_260_/_0.55)] select-none"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-[family-name:var(--font-display)] font-extrabold leading-none text-[min(30vw,340px)] text-[oklch(90%_0.005_260_/_0.55)] select-none"
           style={{ y: wordmarkY }}
         >
           {HERO_WORD}

@@ -22,7 +22,7 @@ export function TwinLabSection() {
     <div className="relative overflow-hidden" style={DARK_SECTION_VARS}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-10 -right-10 font-[var(--font-display)] text-[min(30vw,320px)] font-extrabold leading-none opacity-5 select-none"
+        className="pointer-events-none absolute -top-10 -right-10 font-[family-name:var(--font-display)] text-[min(30vw,320px)] font-extrabold leading-none opacity-5 select-none"
       >
         TWIN
       </span>
