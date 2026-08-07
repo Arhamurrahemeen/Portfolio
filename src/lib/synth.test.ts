@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SECTIONS } from '../content/sections'
-import { VOICING_MIDI, midiToFrequency, renderPluck } from './synth'
+import { VOICING_MIDI, midiToFrequency, renderBlip, renderPluck } from './synth'
 
 describe('midiToFrequency', () => {
   it('anchors A4 at 440Hz', () => {
@@ -54,6 +54,35 @@ describe('renderPluck', () => {
   // full-volume screech. This fails loudly if that ever regresses.
   it('decays over its length', () => {
     const buffer = renderPluck(SAMPLE_RATE, 220, 1)
+    const tenth = Math.floor(buffer.length / 10)
+    const first = peak(buffer, 0, tenth)
+    const last = peak(buffer, buffer.length - tenth, buffer.length)
+    expect(last).toBeLessThan(first)
+  })
+})
+
+describe('renderBlip', () => {
+  const SAMPLE_RATE = 44100
+
+  function peak(buffer: Float32Array, from: number, to: number): number {
+    let max = 0
+    for (let i = from; i < to; i++) max = Math.max(max, Math.abs(buffer[i]))
+    return max
+  }
+
+  it('renders the requested duration', () => {
+    expect(renderBlip(SAMPLE_RATE, 0.1).length).toBe(Math.floor(SAMPLE_RATE * 0.1))
+  })
+
+  it('stays within -1..1', () => {
+    const buffer = renderBlip(SAMPLE_RATE, 0.1)
+    for (let i = 0; i < buffer.length; i++) {
+      expect(Math.abs(buffer[i])).toBeLessThanOrEqual(1)
+    }
+  })
+
+  it('decays over its length', () => {
+    const buffer = renderBlip(SAMPLE_RATE, 0.1)
     const tenth = Math.floor(buffer.length / 10)
     const first = peak(buffer, 0, tenth)
     const last = peak(buffer, buffer.length - tenth, buffer.length)

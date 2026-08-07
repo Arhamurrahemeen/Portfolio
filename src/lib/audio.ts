@@ -1,4 +1,4 @@
-import { VOICING_MIDI, midiToFrequency, renderPluck } from './synth'
+import { VOICING_MIDI, midiToFrequency, renderBlip, renderPluck } from './synth'
 
 const STORAGE_KEY = 'portfolio:sound-muted'
 // A click fires on every press, so full scale would be fatiguing.
@@ -6,9 +6,11 @@ const CLICK_GAIN = 0.35
 const NOTE_GAIN = 0.25
 const CLICK_SECONDS = 0.03
 const CLICK_RELEASE = 0.05
+const HITBOX_GAIN = 0.3
 
 let context: AudioContext | null = null
 let pluckCache: (AudioBuffer | undefined)[] = []
+let blipBuffer: AudioBuffer | undefined
 
 function readStored(): string | null {
   // Private-mode browsers throw on localStorage access.
@@ -88,6 +90,26 @@ export function playClick(): void {
   source.stop(ctx.currentTime + CLICK_RELEASE)
 }
 
+export function playHitbox(): void {
+  if (muted) return
+  const ctx = getContext()
+  if (!ctx) return
+  void ctx.resume()
+
+  if (!blipBuffer) {
+    const samples = renderBlip(ctx.sampleRate)
+    blipBuffer = ctx.createBuffer(1, samples.length, ctx.sampleRate)
+    blipBuffer.getChannelData(0).set(samples)
+  }
+
+  const source = ctx.createBufferSource()
+  source.buffer = blipBuffer
+  const gain = ctx.createGain()
+  gain.gain.value = HITBOX_GAIN
+  source.connect(gain).connect(ctx.destination)
+  source.start()
+}
+
 export function playNote(index: number): void {
   if (muted) return
   const midi = VOICING_MIDI[index]
@@ -139,6 +161,10 @@ export function initAudio(): void {
   // that unlocks a suspended AudioContext.
   document.addEventListener('pointerdown', (event) => {
     const target = event.target as HTMLElement | null
+    // HitboxLayer owns the sound for these — see playHitbox above. Without
+    // this check every hitbox click would fire both the generic click and
+    // the blip.
+    if (target?.closest('[data-hitbox]')) return
     if (target?.closest('a, button')) playClick()
   })
 }
