@@ -1,5 +1,4 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { useReducedMotion } from 'framer-motion'
 import { createPortal } from 'react-dom'
 import { playHitbox } from '../lib/audio'
 import { MOTION_ENERGY } from '../lib/motion'
@@ -28,9 +27,21 @@ interface Burst {
 let nextId = 0
 
 export function HitboxLayer() {
-  const reduceMotion = useReducedMotion() ?? false
+  // framer-motion's useReducedMotion() only reads the media query once at
+  // mount and never subscribes to changes, so a mid-session OS/DevTools
+  // toggle wouldn't be caught (same bug fixed in CustomCursor). Track it
+  // ourselves via a matchMedia `change` listener instead.
+  const [reduceMotion, setReduceMotion] = useState(false)
   const [ring, setRing] = useState<Rect | null>(null)
   const [bursts, setBursts] = useState<Burst[]>([])
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduceMotion(motionQuery.matches)
+    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
+    motionQuery.addEventListener('change', handleMotionChange)
+    return () => motionQuery.removeEventListener('change', handleMotionChange)
+  }, [])
 
   useEffect(() => {
     if (reduceMotion) return
