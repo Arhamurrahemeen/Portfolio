@@ -40,3 +40,8 @@ export const staggerContainer = {
     transition: { staggerChildren: GRID_STAGGER },
   },
 }
+
+// Multiplies parallax distance, magnetic-pull distance, car-tilt rotation,
+// repel-text push strength, and hitbox particle count/spread. One hardcoded
+// knob (not exposed as UI) — see design doc §2/§6.
+export const MOTION_ENERGY = 1
