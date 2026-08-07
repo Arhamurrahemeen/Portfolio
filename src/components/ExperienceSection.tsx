@@ -6,7 +6,7 @@ import { EXPERIENCE } from '../content/data'
 export function ExperienceSection() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="max-w-3xl">
+      <ol className="max-w-[820px]">
         {EXPERIENCE.map((role) => (
           <motion.li
             key={`${role.org}-${role.title}`}
