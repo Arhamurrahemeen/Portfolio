@@ -7,20 +7,18 @@ import { ProjectsSection } from './components/ProjectsSection'
 import { ExperienceSection } from './components/ExperienceSection'
 import { SkillsSection } from './components/SkillsSection'
 import { Footer } from './components/Footer'
-import { ScrollCar } from './components/ScrollCar'
+import { CustomCursor } from './components/CustomCursor'
 import { initAudio } from './lib/audio'
+import { initPointer } from './lib/pointer'
 
 export default function App() {
-  // Attaches the delegated click listener once. No audio can actually sound
-  // until the visitor's first press, which is also what unlocks the context.
   useEffect(() => {
     initAudio()
+    initPointer()
   }, [])
 
   return (
-    // lg:pr-24 reserves the right-edge lane that ScrollCar occupies:
-    // its right-5 offset (20px) plus the 56px road, plus a gap.
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)] lg:pr-24">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
       <Nav />
       <main>
         <HeroSection />
@@ -31,7 +29,7 @@ export default function App() {
         <SkillsSection />
       </main>
       <Footer />
-      <ScrollCar />
+      <CustomCursor />
     </div>
   )
 }
