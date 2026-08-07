@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { hasChosen, isMuted, setMuted, unlockAudio } from '../lib/audio'
+import { useLiveReducedMotion } from '../lib/motion'
 
 export function SoundToggle() {
   // Lazy initialisers: both read persisted state once, not on every render.
   const [muted, setMutedState] = useState(isMuted)
   const [pulsing, setPulsing] = useState(() => !hasChosen())
-  const reduceMotion = useReducedMotion() ?? false
+  const reduceMotion = useLiveReducedMotion()
 
   const toggle = () => {
     const next = !muted

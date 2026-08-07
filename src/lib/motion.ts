@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 export const EASE = [0.16, 1, 0.3, 1] as const
 
 export const DURATION = {
@@ -45,3 +47,20 @@ export const staggerContainer = {
 // repel-text push strength, and hitbox particle count/spread. One hardcoded
 // knob (not exposed as UI) — see design doc §2/§6.
 export const MOTION_ENERGY = 1
+
+// framer-motion's own useReducedMotion() only reads the media query once at
+// mount and never subscribes to changes, so a mid-session OS/DevTools toggle
+// wouldn't be caught. This live version tracks it via a matchMedia `change`
+// listener, with a lazy useState initializer so the first render already has
+// the correct value (no flash of the wrong branch before the effect runs).
+export function useLiveReducedMotion(): boolean {
+  const query = '(prefers-reduced-motion: reduce)'
+  const [reduce, setReduce] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setReduce(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return reduce
+}

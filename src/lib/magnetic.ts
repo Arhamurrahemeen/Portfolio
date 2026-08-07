@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import { EASE } from './motion'
+import { EASE, MOTION_ENERGY } from './motion'
 
 const SPRING_BACK = { duration: 0.5, ease: EASE }
 const INSTANT = { duration: 0 }
@@ -15,7 +15,7 @@ const INSTANT = { duration: 0 }
  * local pointermove — nothing like the sitewide per-frame cost that
  * pointer.ts's module-level motion values exist to avoid.
  */
-export function useMagnetic(strengthX = 0.25, strengthY = 0.35) {
+export function useMagnetic(strengthX = 0.25 * MOTION_ENERGY, strengthY = 0.35 * MOTION_ENERGY) {
   const ref = useRef<HTMLAnchorElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const [transition, setTransition] = useState(INSTANT)

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { RepelText } from './repel-text/RepelText'
 import { STATS, type Stat } from '../content/data'
+import { useLiveReducedMotion } from '../lib/motion'
 
 const ABOUT_TEXT =
   "My uncle used to turn circuit boards into things that actually did something. I was a kid, and I never got over it. That's why I chose Computer Systems Engineering instead of a pure software track — I didn't want to only write code, I wanted to give machines the ability to think. These days that means digital twins, AI hardware and robotics: the work that lives in the gap between the software and the thing it's actually controlling."
@@ -12,21 +13,8 @@ const COUNT_END = 0.85
 
 export function AboutSection() {
   const outerRef = useRef<HTMLDivElement>(null)
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught — especially costly here since the branch below
-  // swaps the entire DOM structure (pinned/sticky vs. plain static). Track
-  // the query ourselves via a matchMedia `change` listener instead.
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const { scrollYProgress } = useScroll({ target: outerRef, offset: ['start start', 'end end'] })
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleChange)
-    return () => motionQuery.removeEventListener('change', handleChange)
-  }, [])
 
   if (reduceMotion) {
     return (

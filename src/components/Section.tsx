@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { fadeUp, staggerContainer } from '../lib/motion'
+import { motion } from 'framer-motion'
+import { fadeUp, staggerContainer, useLiveReducedMotion } from '../lib/motion'
 import type { SectionId } from '../content/sections'
 
 interface SectionProps {
@@ -12,7 +12,7 @@ interface SectionProps {
 }
 
 export function Section({ id, title, eyebrow, children, className = '' }: SectionProps) {
-  const reduceMotion = useReducedMotion() ?? false
+  const reduceMotion = useLiveReducedMotion()
 
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-20 py-24 ${className}`}>

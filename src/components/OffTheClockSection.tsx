@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useSpring, useTransform } from 'framer-motion'
 import { Section } from './Section'
-import { fadeUp } from '../lib/motion'
+import { fadeUp, MOTION_ENERGY, useLiveReducedMotion } from '../lib/motion'
 import { pointerX, pointerY } from '../lib/pointer'
 import rx7 from '../assets/rx7-top.png'
 
@@ -71,32 +71,20 @@ function EqualizerBars() {
 
 function TiltCard() {
   const ref = useRef<HTMLDivElement>(null)
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught. Track it ourselves via a matchMedia `change`
-  // listener instead — same pattern as CustomCursor.
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const [hovering, setHovering] = useState(false)
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleMotionChange)
-    return () => motionQuery.removeEventListener('change', handleMotionChange)
-  }, [])
 
   const rotateX = useTransform(pointerY, (value) => {
     const rect = ref.current?.getBoundingClientRect()
     if (!rect || !hovering) return 0
     const relative = (value - (rect.top + rect.height / 2)) / (rect.height / 2)
-    return relative * -8
+    return relative * -8 * MOTION_ENERGY
   })
   const rotateY = useTransform(pointerX, (value) => {
     const rect = ref.current?.getBoundingClientRect()
     if (!rect || !hovering) return 0
     const relative = (value - (rect.left + rect.width / 2)) / (rect.width / 2)
-    return relative * 8
+    return relative * 8 * MOTION_ENERGY
   })
   const springRotateX = useSpring(rotateX, { stiffness: 200, damping: 20 })
   const springRotateY = useSpring(rotateY, { stiffness: 200, damping: 20 })

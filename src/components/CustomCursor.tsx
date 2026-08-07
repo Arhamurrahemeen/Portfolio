@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLerpedPointer } from '../lib/pointer'
+import { useLiveReducedMotion } from '../lib/motion'
 
 const HITBOX_SCALE = 2.4
 // Selector for the About paragraph's repel-text, added in Task 9 — this
@@ -12,26 +13,22 @@ const REPEL_SCALE = 1.7
 export function CustomCursor() {
   // framer-motion's useReducedMotion() only reads the media query once at
   // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught. Track both queries ourselves via matchMedia
-  // `change` listeners so either one flipping re-evaluates `enabled`.
+  // toggle wouldn't be caught. pointerFine has no shared hook (it's the only
+  // place `hover`/`pointer` are queried), so it keeps its own matchMedia
+  // listener; reduced motion uses the shared live hook.
   const [pointerFine, setPointerFine] = useState(false)
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const [scale, setScale] = useState(1)
   const { x, y } = useLerpedPointer()
   const enabled = pointerFine && !reduceMotion
 
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPointerFine(fine.matches)
-    setReduceMotion(motionQuery.matches)
     const handleFineChange = () => setPointerFine(fine.matches)
-    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
     fine.addEventListener('change', handleFineChange)
-    motionQuery.addEventListener('change', handleMotionChange)
     return () => {
       fine.removeEventListener('change', handleFineChange)
-      motionQuery.removeEventListener('change', handleMotionChange)
     }
   }, [])
 

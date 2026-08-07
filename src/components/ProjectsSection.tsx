@@ -1,25 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { PROJECTS, type Project } from '../content/data'
+import { useLiveReducedMotion } from '../lib/motion'
 
 export function ProjectsSection() {
   const outerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught. Track it ourselves via a matchMedia `change`
-  // listener instead — this branch swaps the whole DOM structure (pinned
-  // rail vs. wrapping grid), so it must react live.
-  const [reduceMotion, setReduceMotion] = useState(false)
+  const reduceMotion = useLiveReducedMotion()
   const [scrollDistance, setScrollDistance] = useState(0)
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleChange)
-    return () => motionQuery.removeEventListener('change', handleChange)
-  }, [])
 
   useLayoutEffect(() => {
     if (reduceMotion) return

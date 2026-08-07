@@ -3,9 +3,10 @@ import { motion, useSpring, useTransform, type MotionValue } from 'framer-motion
 import { computeCharacterLayout, type PositionedChar } from './characterLayout'
 import { falloff } from './falloff'
 import { pointerX, pointerY } from '../../lib/pointer'
+import { MOTION_ENERGY, useLiveReducedMotion } from '../../lib/motion'
 
 const RADIUS = 64
-const STRENGTH = 24
+const STRENGTH = 24 * MOTION_ENERGY
 const SPRING = { stiffness: 300, damping: 20 }
 
 interface RepelTextProps {
@@ -25,19 +26,7 @@ export function RepelText({ text, className = '' }: RepelTextProps) {
   const paragraphRef = useRef<HTMLParagraphElement>(null)
   const [chars, setChars] = useState<PositionedChar[]>([])
   const [hovering, setHovering] = useState(false)
-  // framer-motion's useReducedMotion() only reads the media query once at
-  // mount and never subscribes to changes, so a mid-session OS/DevTools
-  // toggle wouldn't be caught. Track it ourselves via a matchMedia `change`
-  // listener instead (same pattern as CustomCursor).
-  const [reduceMotion, setReduceMotion] = useState(false)
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduceMotion(motionQuery.matches)
-    const handleMotionChange = () => setReduceMotion(motionQuery.matches)
-    motionQuery.addEventListener('change', handleMotionChange)
-    return () => motionQuery.removeEventListener('change', handleMotionChange)
-  }, [])
+  const reduceMotion = useLiveReducedMotion()
 
   // Pointer position translated into the paragraph's own coordinate space,
   // matching where computeCharacterLayout places each character.
