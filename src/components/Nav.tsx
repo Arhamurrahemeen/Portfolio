@@ -82,6 +82,7 @@ export function Nav() {
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
+                data-hitbox
                 aria-current={active === section.id ? 'true' : undefined}
                 className={`text-sm whitespace-nowrap transition-colors rounded-[var(--radius-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2 ${
                   active === section.id

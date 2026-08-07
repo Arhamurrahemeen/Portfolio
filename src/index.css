@@ -72,3 +72,14 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+@keyframes hitbox-burst {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--burst-x), var(--burst-y)) scale(0);
+    opacity: 0;
+  }
+}

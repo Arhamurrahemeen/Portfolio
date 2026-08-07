@@ -8,6 +8,7 @@ import { ExperienceSection } from './components/ExperienceSection'
 import { SkillsSection } from './components/SkillsSection'
 import { Footer } from './components/Footer'
 import { CustomCursor } from './components/CustomCursor'
+import { HitboxLayer } from './components/HitboxLayer'
 import { initAudio } from './lib/audio'
 import { initPointer } from './lib/pointer'
 
@@ -30,6 +31,7 @@ export default function App() {
       </main>
       <Footer />
       <CustomCursor />
+      <HitboxLayer />
     </div>
   )
 }
