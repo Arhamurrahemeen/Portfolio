@@ -106,6 +106,33 @@ body {
   }
 }
 
+/* Hide the page's vertical scrollbar; wheel/keyboard/touch scrolling still works. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Field Notes filmstrip: slim on-brand scrollbar instead of the OS default. */
+.filmstrip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-400) transparent;
+}
+.filmstrip-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.filmstrip-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.filmstrip-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-400);
+  border-radius: var(--radius-sm);
+}
+.filmstrip-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-500);
+}
+
 @keyframes eq-bar {
   0%,
   100% {
