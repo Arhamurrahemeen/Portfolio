@@ -11,33 +11,37 @@
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  --color-primary-50: oklch(97% 0.02 260);
-  --color-primary-100: oklch(93% 0.04 260);
-  --color-primary-200: oklch(86% 0.06 260);
-  --color-primary-300: oklch(76% 0.09 260);
-  --color-primary-400: oklch(65% 0.12 260);
-  --color-primary-500: oklch(55% 0.14 260);
-  --color-primary-600: oklch(47% 0.13 260);
-  --color-primary-700: oklch(39% 0.11 260);
-  --color-primary-800: oklch(31% 0.09 260);
-  --color-primary-900: oklch(22% 0.06 260);
+  /* "Live Trace" palette — grounded in an actual electronics bench, not a
+     mood board: paper is an ESD-mat gray-green (not cream), board is real
+     PCB-substrate green, trace is an oscilloscope signal color. See
+     docs/superpowers/specs/2026-08-07-live-trace-redesign-design.md. */
+  --color-primary-500: #14171a;
 
-  --color-neutral-50: oklch(98% 0.003 260);
-  --color-neutral-100: oklch(95% 0.004 260);
-  --color-neutral-200: oklch(90% 0.005 260);
-  --color-neutral-300: oklch(82% 0.006 260);
-  --color-neutral-400: oklch(68% 0.007 260);
-  --color-neutral-500: oklch(55% 0.008 260);
-  --color-neutral-600: oklch(42% 0.008 260);
-  --color-neutral-700: oklch(32% 0.007 260);
-  --color-neutral-800: oklch(22% 0.006 260);
-  --color-neutral-900: oklch(14% 0.005 260);
-  --color-neutral-950: oklch(9% 0.004 260);
+  --color-neutral-50: #f1f3f0;
+  --color-neutral-100: #e6e9e3;
+  --color-neutral-200: #d6dad5;
+  --color-neutral-300: #c3c9c1;
+  --color-neutral-400: #8b958d;
+  --color-neutral-500: #6b756d;
+  --color-neutral-600: #4b534e;
+  --color-neutral-700: #343b36;
+  --color-neutral-800: #1e2320;
+  --color-neutral-900: #14171a;
+  --color-neutral-950: #0b0d0e;
 
-  --color-accent-400: oklch(72% 0.19 40);
-  --color-accent-500: oklch(63% 0.21 40);
-  --color-accent-600: oklch(54% 0.19 40);
+  --color-accent-400: #f0c078;
+  --color-accent-500: #e8a33d;
+  --color-accent-600: #b87a1f;
+
+  --color-trace: #33d1b5;
+  --color-trace-dim: #0f6b5c;
+
+  --color-board: #0e2e24;
+  --color-board-fg: #eff3ef;
+  --color-board-fg-soft: #9fb3aa;
+  --color-board-border: #1d4b3c;
 }
 
 :root {
@@ -46,7 +50,7 @@
   --color-fg: var(--color-neutral-900);
   --color-fg-muted: var(--color-neutral-600);
   --color-border: var(--color-neutral-200);
-  --color-ring: var(--color-primary-500);
+  --color-ring: var(--color-trace-dim);
   --color-accent-text: var(--color-accent-600);
 }
 

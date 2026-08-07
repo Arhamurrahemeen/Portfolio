@@ -62,7 +62,7 @@ function PinRail({ progress }: { progress: MotionValue<number> }) {
       </span>
       <div className="relative w-0.5 flex-1 bg-[var(--color-border)]">
         <motion.div
-          className="absolute bottom-0 left-0 w-full bg-[var(--color-accent-500)]"
+          className="absolute bottom-0 left-0 w-full bg-[var(--color-trace-dim)]"
           style={{ height: fillHeight }}
         />
       </div>
@@ -108,9 +108,9 @@ function StatGauge({
   return (
     <div className="flex flex-col-reverse items-start gap-1">
       <dt className="text-xs uppercase tracking-wide text-[var(--color-fg-muted)]">{stat.label}</dt>
-      <dd className="flex flex-col items-start gap-1 text-4xl font-semibold tabular-nums">
+      <dd className="flex flex-col items-start gap-1 text-4xl font-medium font-[family-name:var(--font-mono)] tabular-nums">
         {display}
-        <span aria-hidden="true" className="h-px w-8 bg-[var(--color-border)]" />
+        <span aria-hidden="true" className="h-px w-8 bg-[var(--color-accent-500)]" />
       </dd>
     </div>
   )

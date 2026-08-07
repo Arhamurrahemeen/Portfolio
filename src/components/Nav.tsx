@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { SECTIONS, type SectionId } from '../content/sections'
 import { SoundToggle } from './SoundToggle'
+import { LiveTrace } from './LiveTrace'
 import { playNote } from '../lib/audio'
+import { pulseTrace } from '../lib/trace'
 
 export function Nav() {
   const [active, setActive] = useState<SectionId>('hero')
@@ -68,14 +70,15 @@ export function Nav() {
     if (now - lastNoteAt.current < 120) return
     lastNoteAt.current = now
 
-    playNote(SECTIONS.findIndex((section) => section.id === active))
+    const index = SECTIONS.findIndex((section) => section.id === active)
+    playNote(index)
+    // The trace pulses at the fraction of the line matching how far through
+    // SECTIONS this change is — a real position, not decoration.
+    pulseTrace(index / (SECTIONS.length - 1))
   }, [active])
 
   return (
-    <nav
-      aria-label="Sections"
-      className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/80 border-b border-[var(--color-border)]"
-    >
+    <nav aria-label="Sections" className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/80">
       <div className="mx-auto max-w-5xl px-6 h-14 flex items-center gap-6">
         <ul className="flex items-center gap-6 overflow-x-auto py-2">
           {SECTIONS.map((section) => (
@@ -97,6 +100,7 @@ export function Nav() {
         </ul>
         <SoundToggle />
       </div>
+      <LiveTrace />
     </nav>
   )
 }

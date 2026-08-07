@@ -78,7 +78,7 @@ function ProjectCard({ project }: { project: Project }) {
       <p className="text-sm text-[var(--color-fg-muted)] mb-4 flex-1">{project.description}</p>
       <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5 mb-4">
         {project.stack.map((item) => (
-          <li key={item} className="text-xs text-[var(--color-fg-muted)]">
+          <li key={item} className="text-xs font-[family-name:var(--font-mono)] text-[var(--color-fg-muted)]">
             {item}
           </li>
         ))}
