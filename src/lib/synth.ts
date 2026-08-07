@@ -1,10 +1,10 @@
 // Pure synthesis math. No browser APIs and no React — this module must stay
 // importable from a plain node test environment.
 
-// Em add9, open voicing, low to high: E2 B2 E3 G3 B3 E4 F#4.
-// One entry per SECTIONS entry — section N plays note N, so scrolling the
-// page top to bottom plays the voicing as a phrase.
-export const VOICING_MIDI = [40, 47, 52, 55, 59, 64, 66] as const
+// Em add9, open voicing, low to high: E2 B2 E3 G3 B3 E4 F#4 G4.
+// One entry per SECTIONS entry, so scrolling the page top to bottom plays
+// the voicing as an 8-note phrase.
+export const VOICING_MIDI = [40, 47, 52, 55, 59, 64, 66, 67] as const
 
 export function midiToFrequency(midi: number): number {
   return 440 * 2 ** ((midi - 69) / 12)
