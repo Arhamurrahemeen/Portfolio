@@ -6,6 +6,7 @@ import { TwinLabSection } from './components/TwinLabSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ExperienceSection } from './components/ExperienceSection'
 import { SkillsSection } from './components/SkillsSection'
+import { OffTheClockSection } from './components/OffTheClockSection'
 import { Footer } from './components/Footer'
 import { CustomCursor } from './components/CustomCursor'
 import { HitboxLayer } from './components/HitboxLayer'
@@ -28,6 +29,7 @@ export default function App() {
         <ProjectsSection />
         <ExperienceSection />
         <SkillsSection />
+        <OffTheClockSection />
       </main>
       <Footer />
       <CustomCursor />
