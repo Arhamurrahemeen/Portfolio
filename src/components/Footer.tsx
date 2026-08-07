@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion'
+import { useMagnetic } from '../lib/magnetic'
+
 const LINKS = [
   { label: 'Email', href: 'mailto:arhamurrahemeen@gmail.com' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/muhammad-arham-rajput' },
@@ -22,16 +25,29 @@ export function Footer() {
         <ul className="flex flex-wrap gap-6">
           {LINKS.map((link) => (
             <li key={link.label}>
-              <a
-                href={link.href}
-                className="text-sm underline underline-offset-4 decoration-[var(--color-border)] hover:decoration-[var(--color-fg)] rounded-[var(--radius-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2"
-              >
-                {link.label}
-              </a>
+              <FooterLink label={link.label} href={link.href} />
             </li>
           ))}
         </ul>
       </div>
     </footer>
+  )
+}
+
+function FooterLink({ label, href }: { label: string; href: string }) {
+  const magnetic = useMagnetic()
+  return (
+    <motion.a
+      ref={magnetic.ref}
+      href={href}
+      data-hitbox
+      animate={magnetic.animate}
+      transition={magnetic.transition}
+      onPointerMove={magnetic.onPointerMove}
+      onPointerLeave={magnetic.onPointerLeave}
+      className="text-sm underline underline-offset-4 decoration-[var(--color-border)] hover:decoration-[var(--color-fg)] rounded-[var(--radius-sm)] focus-visible:ring-2 focus-visible:ring-[var(--color-ring)] focus-visible:ring-offset-2"
+    >
+      {label}
+    </motion.a>
   )
 }
