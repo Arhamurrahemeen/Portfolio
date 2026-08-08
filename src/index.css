@@ -61,6 +61,14 @@ body {
   font-family: var(--font-body);
 }
 
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: none;
+}
+
 /* The UA stylesheet declares `cursor: pointer` directly on <a> elements, and
    a direct declaration always wins over an inherited value regardless of
    specificity — so `.cursor-none` on <body> alone doesn't hide the native

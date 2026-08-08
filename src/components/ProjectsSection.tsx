@@ -45,7 +45,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20">
       <div ref={outerRef} style={{ height: `calc(100vh + ${scrollDistance}px)` }} className="relative">
-        <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center">
+        <div className="sticky top-0 h-dvh overflow-hidden flex flex-col justify-center">
           <div className="px-6 mb-10">
             <Heading />
           </div>

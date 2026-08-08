@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { DURATION, EASE, MOTION_ENERGY, fadeUp, staggerPhrase, useLiveReducedMotion } from '../../lib/motion'
 import { useMagnetic } from '../../lib/magnetic'
-import heroProcessor from '../../assets/hero-processor.png'
+import heroProcessor from '../../assets/hero-processor.png?w=400;800&format=webp;png&as=picture'
 
 const HERO_WORD = 'THINK'
 
@@ -51,7 +51,20 @@ export function HeroSection() {
           className="w-2/3 max-w-[280px] mx-auto lg:w-full lg:max-w-none"
           style={reduceMotion ? undefined : { y: imageY }}
         >
-          <img src={heroProcessor} alt="" className="w-full h-auto" />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={heroProcessor.sources.webp}
+              sizes="(min-width: 1024px) 512px, 280px"
+            />
+            <img
+              src={heroProcessor.img.src}
+              alt=""
+              width={800}
+              height={382}
+              className="w-full h-auto"
+            />
+          </picture>
         </motion.div>
       </div>
 

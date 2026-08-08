@@ -35,7 +35,7 @@ export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-heading" className="scroll-mt-20">
       <div ref={outerRef} className="relative h-[220vh]">
-        <div className="sticky top-0 grid h-screen grid-cols-[120px_1fr] overflow-hidden bg-[var(--color-bg-subtle)] px-6">
+        <div className="sticky top-0 grid h-dvh grid-cols-1 sm:grid-cols-[120px_1fr] overflow-hidden bg-[var(--color-bg-subtle)] px-6">
           <PinRail progress={scrollYProgress} />
           <div className="flex flex-col justify-center max-w-2xl">
             <h2 id="about-heading" className="text-3xl sm:text-4xl font-semibold mb-10">
@@ -56,7 +56,7 @@ function PinRail({ progress }: { progress: MotionValue<number> }) {
   useMotionValueEvent(progress, 'change', (value) => setPercent(Math.round(value * 100)))
 
   return (
-    <div className="flex flex-col items-center justify-between py-12">
+    <div className="hidden sm:flex flex-col items-center justify-between py-12">
       <span className="text-xs uppercase tracking-[0.12em] text-[var(--color-fg-muted)] [writing-mode:vertical-rl]">
         About — Pinned
       </span>
