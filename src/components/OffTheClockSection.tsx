@@ -3,7 +3,7 @@ import { motion, useSpring, useTransform } from 'framer-motion'
 import { Section } from './Section'
 import { fadeUp, MOTION_ENERGY, useLiveReducedMotion } from '../lib/motion'
 import { pointerX, pointerY } from '../lib/pointer'
-import rx7 from '../assets/rx7-top.png'
+import rx7 from '../assets/rx7-top.png?format=webp;png&as=picture'
 
 const ROTATIONS = ['-1.5deg', '1deg', '-0.5deg']
 const GAMES = ['Red Dead Redemption 2', 'Counter-Strike 2', 'Minecraft']
@@ -102,7 +102,16 @@ function TiltCard() {
       className="p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] flex flex-col items-center"
     >
       <h3 className="self-start font-semibold mb-4">Mazda RX-7</h3>
-      <img src={rx7} alt="Arham's Mazda RX-7" className="w-full max-w-[220px]" />
+      <picture>
+        <source type="image/webp" srcSet={rx7.sources.webp} />
+        <img
+          src={rx7.img.src}
+          alt="Arham's Mazda RX-7"
+          width={220}
+          height={96}
+          className="w-full max-w-[220px]"
+        />
+      </picture>
     </motion.div>
   )
 }
