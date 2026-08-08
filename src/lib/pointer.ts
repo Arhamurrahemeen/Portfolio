@@ -1,8 +1,8 @@
 import { motionValue, useAnimationFrame, useMotionValue, type MotionValue } from 'framer-motion'
 
 // Module-level singletons: one pointermove listener for the whole page,
-// shared by CustomCursor, RepelText, and the Cars tilt card — mirrors
-// audio.ts's lazily-installed, single-listener style.
+// used by CustomCursor — mirrors audio.ts's lazily-installed,
+// single-listener style.
 export const pointerX = motionValue(0)
 export const pointerY = motionValue(0)
 

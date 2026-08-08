@@ -4,11 +4,6 @@ import { useLerpedPointer } from '../lib/pointer'
 import { useLiveReducedMotion } from '../lib/motion'
 
 const HITBOX_SCALE = 2.4
-// Selector for the About paragraph's repel-text, added in Task 9 — this
-// attribute doesn't exist until then, so the 1.7x branch below is a
-// harmless no-op until RepelText ships.
-const REPEL_TEXT_SELECTOR = '[data-repel-text]'
-const REPEL_SCALE = 1.7
 
 export function CustomCursor() {
   // framer-motion's useReducedMotion() only reads the media query once at
@@ -38,8 +33,7 @@ export function CustomCursor() {
 
     const handleOver = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null
-      if (target?.closest(REPEL_TEXT_SELECTOR)) setScale(REPEL_SCALE)
-      else if (target?.closest('[data-hitbox], a, button')) setScale(HITBOX_SCALE)
+      if (target?.closest('[data-hitbox], a, button')) setScale(HITBOX_SCALE)
       else setScale(1)
     }
     document.addEventListener('pointerover', handleOver)

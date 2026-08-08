@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { RepelText } from './repel-text/RepelText'
 import { STATS, type Stat } from '../content/data'
 import { useLiveReducedMotion } from '../lib/motion'
 
@@ -24,7 +23,7 @@ export function AboutSection() {
             About
           </h2>
           <div className="max-w-2xl mb-16">
-            <RepelText text={ABOUT_TEXT} />
+            <p>{ABOUT_TEXT}</p>
           </div>
           <StatsRow allShown />
         </div>
@@ -42,7 +41,7 @@ export function AboutSection() {
             <h2 id="about-heading" className="text-3xl sm:text-4xl font-semibold mb-10">
               About
             </h2>
-            <RepelText text={ABOUT_TEXT} className="text-base leading-6 mb-16" />
+            <p className="text-base leading-6 mb-16">{ABOUT_TEXT}</p>
             <StatsRow progress={scrollYProgress} />
           </div>
         </div>

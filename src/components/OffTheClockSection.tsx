@@ -1,18 +1,15 @@
-import { useRef, useState } from 'react'
-import { motion, useSpring, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Section } from './Section'
-import { fadeUp, MOTION_ENERGY, useLiveReducedMotion } from '../lib/motion'
-import { pointerX, pointerY } from '../lib/pointer'
-import rx7 from '../assets/rx7-top.png?format=webp;png&as=picture'
+import { fadeUp } from '../lib/motion'
 
-const ROTATIONS = ['-1.5deg', '1deg', '-0.5deg']
+const ROTATIONS = ['-1.5deg', '1deg']
 const GAMES = ['Red Dead Redemption 2', 'Counter-Strike 2', 'Minecraft']
 const EQ_HEIGHTS = [12, 20, 28, 16, 24]
 
 export function OffTheClockSection() {
   return (
     <Section id="hobbies" title="Also true about me" eyebrow="Off the clock">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <motion.div
           variants={fadeUp}
           style={{ rotate: ROTATIONS[0] }}
@@ -23,13 +20,9 @@ export function OffTheClockSection() {
           <EqualizerBars />
         </motion.div>
 
-        <motion.div variants={fadeUp} style={{ rotate: ROTATIONS[1] }}>
-          <TiltCard />
-        </motion.div>
-
         <motion.div
           variants={fadeUp}
-          style={{ rotate: ROTATIONS[2] }}
+          style={{ rotate: ROTATIONS[1] }}
           className="p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)]"
         >
           <h3 className="font-semibold mb-1">Since I was a kid</h3>
@@ -66,52 +59,5 @@ function EqualizerBars() {
         />
       ))}
     </div>
-  )
-}
-
-function TiltCard() {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduceMotion = useLiveReducedMotion()
-  const [hovering, setHovering] = useState(false)
-
-  const rotateX = useTransform(pointerY, (value) => {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect || !hovering) return 0
-    const relative = (value - (rect.top + rect.height / 2)) / (rect.height / 2)
-    return relative * -8 * MOTION_ENERGY
-  })
-  const rotateY = useTransform(pointerX, (value) => {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect || !hovering) return 0
-    const relative = (value - (rect.left + rect.width / 2)) / (rect.width / 2)
-    return relative * 8 * MOTION_ENERGY
-  })
-  const springRotateX = useSpring(rotateX, { stiffness: 200, damping: 20 })
-  const springRotateY = useSpring(rotateY, { stiffness: 200, damping: 20 })
-
-  return (
-    <motion.div
-      ref={ref}
-      onPointerEnter={() => setHovering(true)}
-      onPointerLeave={() => setHovering(false)}
-      style={
-        reduceMotion
-          ? undefined
-          : { transformPerspective: 600, rotateX: springRotateX, rotateY: springRotateY }
-      }
-      className="p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] flex flex-col items-center"
-    >
-      <h3 className="self-start font-semibold mb-4">Mazda RX-7</h3>
-      <picture>
-        <source type="image/webp" srcSet={rx7.sources.webp} />
-        <img
-          src={rx7.img.src}
-          alt="Arham's Mazda RX-7"
-          width={220}
-          height={96}
-          className="w-full max-w-[220px]"
-        />
-      </picture>
-    </motion.div>
   )
 }
