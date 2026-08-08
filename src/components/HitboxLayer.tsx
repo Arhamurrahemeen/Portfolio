@@ -81,7 +81,7 @@ export function HitboxLayer() {
 
     const handleOver = (event: PointerEvent) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-hitbox]')
-      if (!target) {
+      if (!target || target.closest('[data-no-ring]')) {
         if (hoveredRef.current) {
           hoveredRef.current = null
           setRing(null)

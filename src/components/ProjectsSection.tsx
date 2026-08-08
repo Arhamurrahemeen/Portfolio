@@ -1,16 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { PROJECTS, type Project } from '../content/data'
-import { useLiveReducedMotion } from '../lib/motion'
+import { useIsMobile, useLiveReducedMotion } from '../lib/motion'
 
 export function ProjectsSection() {
   const outerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useLiveReducedMotion()
+  const isMobile = useIsMobile()
   const [scrollDistance, setScrollDistance] = useState(0)
 
   useLayoutEffect(() => {
-    if (reduceMotion) return
+    if (reduceMotion || isMobile) return
     const track = trackRef.current
     if (!track) return
     const measure = () => setScrollDistance(Math.max(0, track.scrollWidth - window.innerWidth))
@@ -22,12 +23,12 @@ export function ProjectsSection() {
       observer.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [reduceMotion])
+  }, [reduceMotion, isMobile])
 
   const { scrollYProgress } = useScroll({ target: outerRef, offset: ['start start', 'end end'] })
   const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance])
 
-  if (reduceMotion) {
+  if (reduceMotion || isMobile) {
     return (
       <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-5xl px-6">
@@ -73,7 +74,7 @@ function Heading() {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="flex flex-col h-64 w-[340px] shrink-0 p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)]">
+    <div className="flex flex-col h-64 w-full sm:w-[340px] sm:shrink-0 p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)]">
       <h3 className="text-lg font-semibold mb-2">{project.name}</h3>
       <p className="text-sm text-[var(--color-fg-muted)] mb-4 flex-1">{project.description}</p>
       <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5 mb-4">

@@ -36,6 +36,7 @@ export function AboutSection() {
     <section id="about" aria-labelledby="about-heading" className="scroll-mt-20">
       <div ref={outerRef} className="relative h-[220vh]">
         <div className="sticky top-0 grid h-dvh grid-cols-1 sm:grid-cols-[120px_1fr] overflow-hidden bg-[var(--color-bg-subtle)] px-6">
+          <MobileProgressBar progress={scrollYProgress} />
           <PinRail progress={scrollYProgress} />
           <div className="flex flex-col justify-center max-w-2xl">
             <h2 id="about-heading" className="text-3xl sm:text-4xl font-semibold mb-10">
@@ -47,6 +48,19 @@ export function AboutSection() {
         </div>
       </div>
     </section>
+  )
+}
+
+// Compact stand-in for PinRail below `sm`, where the full vertical rail
+// doesn't fit: a thin top progress bar instead of a 120px-wide column.
+function MobileProgressBar({ progress }: { progress: MotionValue<number> }) {
+  const scaleX = useTransform(progress, (value) => value)
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="sm:hidden absolute top-0 left-0 right-0 h-0.5 origin-left bg-[var(--color-trace-dim)]"
+      style={{ scaleX }}
+    />
   )
 }
 

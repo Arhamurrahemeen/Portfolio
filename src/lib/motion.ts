@@ -64,3 +64,17 @@ export function useLiveReducedMotion(): boolean {
   }, [])
   return reduce
 }
+
+// Below Tailwind's `sm` breakpoint (640px) — mirrors useLiveReducedMotion so
+// a mid-session resize (rotation, DevTools) is caught, not just the initial read.
+export function useIsMobile(): boolean {
+  const query = '(max-width: 639px)'
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setIsMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return isMobile
+}

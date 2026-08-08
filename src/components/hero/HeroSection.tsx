@@ -80,6 +80,7 @@ function HeroCTA({ href, filled = false, children }: { href: string; filled?: bo
       ref={magnetic.ref}
       href={href}
       data-hitbox
+      data-no-ring
       animate={magnetic.animate}
       transition={magnetic.transition}
       onPointerMove={magnetic.onPointerMove}
