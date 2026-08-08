@@ -5,6 +5,7 @@ const LINKS = [
   { label: 'Email', href: 'mailto:arhamurrahemeen@gmail.com' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/muhammad-arham-rajput' },
   { label: 'GitHub', href: 'https://github.com/Arhamurrahemeen' },
+  { label: 'Instagram', href: 'https://www.instagram.com/arham_urrahemeen/' },
 ]
 
 export function Footer() {
