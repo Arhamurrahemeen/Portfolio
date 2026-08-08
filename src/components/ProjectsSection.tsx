@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { PROJECTS, type Project } from '../content/data'
-import { useIsMobile, useLiveReducedMotion } from '../lib/motion'
+import { fadeUp, useIsMobile, useLiveReducedMotion } from '../lib/motion'
 
 export function ProjectsSection() {
   const outerRef = useRef<HTMLDivElement>(null)
@@ -34,8 +34,22 @@ export function ProjectsSection() {
         <div className="mx-auto max-w-5xl px-6">
           <Heading />
           <div className="flex flex-wrap gap-6 mt-10">
+            {/* The card list can be taller than the viewport, so each card
+                gets its own scroll trigger rather than a shared parent one —
+                a single whileInView on the whole list would need ~20% of its
+                total height on screen before firing, which on a tall stack
+                means several cards scroll past unrevealed first. */}
             {PROJECTS.map((project) => (
-              <ProjectCard key={project.name} project={project} />
+              <motion.div
+                key={project.name}
+                variants={fadeUp}
+                initial={reduceMotion ? false : 'hidden'}
+                {...(reduceMotion
+                  ? { animate: 'visible' as const }
+                  : { whileInView: 'visible' as const, viewport: { once: true, amount: 0.3 } })}
+              >
+                <ProjectCard project={project} />
+              </motion.div>
             ))}
           </div>
         </div>
