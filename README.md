@@ -12,6 +12,8 @@ Framer Motion.
   block
 - **Animation:** Framer Motion — scroll reveals, hover states, the custom
   cursor, and the site-wide scroll-synced audio layer
+- **Images:** `vite-imagetools` — responsive `<picture>` sources generated
+  at import time (see the Field Notes filmstrip)
 - **Testing:** Vitest
 - **Backend / containerization:** planned, not yet built (see
   [Out of scope](#out-of-scope) below)
@@ -49,14 +51,20 @@ src/
     sections.ts                   # ordered section registry (nav + audio read this)
     data.ts                        # project/experience/stat copy
   components/
-    Nav.tsx, HeroSection, AboutSection, TwinLabSection, ProjectsSection,
+    Section.tsx                     # shared section shell (heading, scroll reveal)
+    Nav.tsx, hero/HeroSection, AboutSection, TwinLabSection, ProjectsSection,
     ExperienceSection, SkillsSection, OffTheClockSection, FieldNotesSection,
     Footer                        # page sections, composed in App.tsx
     CustomCursor.tsx               # site-wide custom cursor
     HitboxLayer.tsx                 # cursor scale-up targets for interactive elements
+    LiveTrace.tsx                    # scroll-synced trace-line signature under the nav
+    SoundToggle.tsx                   # mute/unmute control for the audio layer
   lib/
     pointer.ts                     # shared pointermove singleton (CustomCursor)
     audio.ts                        # runtime-synthesised click + per-section note
+    synth.ts                        # Karplus-Strong pluck + click synthesis math
+    magnetic.ts                      # magnetic-pull hover effect for a few CTAs
+    trace.ts                          # pub/sub feeding LiveTrace's pulses
     motion.ts                        # shared Framer Motion variants/tokens
 scripts/
   prerender.mjs                  # post-build: renders the SPA in headless Chrome
