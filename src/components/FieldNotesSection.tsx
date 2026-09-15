@@ -10,6 +10,7 @@ import battleOfBands from '../assets/battle-of-bands.jpg?w=250;500;750&format=we
 import ublHackathon from '../assets/ubl-hackathon.jpg?w=250;500;750&format=webp;jpg&as=picture'
 import twinlabElxr from '../assets/twinlab-elxr.jpeg?w=250;500;750&format=webp;jpg&as=picture'
 import twinlabShield from '../assets/twinlab-shield.jpg?w=250;500;750&format=webp;jpg&as=picture'
+import excellenceAward from '../assets/excellence-award.jpg?w=250;500;750&format=webp;jpg&as=picture'
 
 const RECEIPTS = [
   { picture: pacKamra, title: 'PAC Kamra Internship', caption: 'IT & Networking, Aug–Oct 2025' },
@@ -21,6 +22,11 @@ const RECEIPTS = [
   { picture: ublHackathon, title: 'UBL National Innovation Hackathon', caption: 'National Incubation Center, Karachi' },
   { picture: twinlabElxr, title: 'ELXR Hackathon 2026', caption: 'Second Runner-Up, with TwinLab' },
   { picture: twinlabShield, title: 'ELXR Hackathon 2026', caption: 'The trophy' },
+  {
+    picture: excellenceAward,
+    title: 'Excellence Award — Best Performance Student',
+    caption: 'Salaam Karachi x DUET, presented by the KMC Directory',
+  },
 ]
 
 export function FieldNotesSection() {
