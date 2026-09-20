@@ -6,7 +6,7 @@ export interface Stat {
 export const STATS: Stat[] = [
   { value: '1st', label: 'IOBM Expo 2025' },
   { value: '2nd', label: 'ELXR’26 Runner-Up' },
-  { value: '3rd', label: 'Social Nova — Loop' },
+  { value: 'HM', label: 'Social Nova — Loop' },
   { value: '108', label: 'Techverse participants' },
   { value: '25', label: 'Team led' },
   { value: '3', label: 'Paid engagements' },
@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     description:
       'A proactive shield against scams and deepfakes on Android: paste or share a message for a plain red/yellow/green verdict, or trigger a fast hang-up-and-verify flow the moment a call sounds like a cloned voice.',
     stack: ['Kotlin', 'Node.js', 'Groq', 'Gemini API'],
-    badge: '3rd place — Social Nova Hackathon',
+    badge: 'Honorable Mention — Social Nova Hackathon',
   },
   {
     name: 'ZeroBalance',
